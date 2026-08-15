@@ -1,0 +1,124 @@
+<section id="sec5">
+<h2>1.5 图片上传特征分析</h2>
+
+<div class="section-summary">
+    <div class="summary-insight">
+        <p><strong>核心发现：</strong>以图辅文是设计师与 AI 协作的主流模式——97.4% 的交互包含上传参考图片，平均每次 1.3 张。图片上传量与 Session 深度及单条 Prompt 长度仅存在弱正相关（|r| 约 0.10—0.32，统计显著但效应量小），说明图片主要承载相对独立于文本篇幅的设计意图维度。</p>
+    </div>
+    <div class="summary-metrics">
+        <div class="summary-metric">
+            <div class="metric-value">97.4%</div>
+            <div class="metric-label">含图交互占比</div>
+        </div>
+        <div class="summary-metric">
+            <div class="metric-value">1.3</div>
+            <div class="metric-label">平均图片数</div>
+        </div>
+        <div class="summary-metric">
+            <div class="metric-value">1</div>
+            <div class="metric-label">中位图片数</div>
+        </div>
+        <div class="summary-metric">
+            <div class="metric-value">0.6</div>
+            <div class="metric-label">标准差</div>
+        </div>
+    </div>
+</div>
+<div class="analysis-text">
+    <h3>1.5.1 上传图片数量分布</h3>
+    <p>全部 3667 条交互中，上传图片数均值 1.3 张，中位数 1 张，标准差 0.6 张。范围 0-5 张。</p>
+    <p>97.4% 的交互包含至少 1 张上传参考图片，其中单张图片最为常见（2755 条，75.1%）。</p>
+    <p><strong>图5.1.1 结论：</strong>绝大多数交互上传图片数在 0-2 张之间，1 张图片最为常见（2755 条，75.1%）。上传图片数同样呈右偏分布，均值 1.3 张。</p>
+</div>
+<div style="height:500px; width:100%;">                            <div id="448cad33-1c14-43bc-984e-46ae98a7b472" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("448cad33-1c14-43bc-984e-46ae98a7b472")) {                    Plotly.newPlot(                        "448cad33-1c14-43bc-984e-46ae98a7b472",                        [{"marker":{"color":"#2563EB"},"text":["97 (2.6%)","2755 (75.1%)","671 (18.3%)","77 (2.1%)","61 (1.7%)","6 (0.2%)"],"textposition":"outside","x":["0 \u5f20","1 \u5f20","2 \u5f20","3 \u5f20","4 \u5f20","5 \u5f20"],"y":{"dtype":"i2","bdata":"YQDDCp8CTQA9AAYA"},"type":"bar","textfont":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":12}}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u56fe5.1.1: \u4e0a\u4f20\u56fe\u7247\u6570\u91cf\u5206\u5e03"},"xaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u56fe\u7247\u6570\u91cf\uff08\u5f20\uff09"}},"yaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u9891\u6570"}},"font":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":11},"margin":{"l":80,"r":40,"t":80,"b":60},"height":500},                        {"responsive": true}                    )                };            </script>        </div>
+<div class="chart-note"><p><strong>数据处理：</strong>从 uploaded_image_local_path 字段解析 JSON 列表，统计每次交互的上传图片数量。数据来源：session_data.xlsx。</p></div>
+<div class="analysis-text">
+    <p><strong>图5.1.2 结论：</strong>97.4% 的交互包含至少 1 张上传参考图片（3570 条），仅 2.6% 为纯文本交互，说明以图辅文是设计师与 AI 工具协作的主流方式。</p>
+</div>
+<div style="height:500px; width:100%;">                            <div id="27eaa4a1-ed9a-4aab-a140-ad63aeb26580" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("27eaa4a1-ed9a-4aab-a140-ad63aeb26580")) {                    Plotly.newPlot(                        "27eaa4a1-ed9a-4aab-a140-ad63aeb26580",                        [{"hole":0.55,"labels":["\u6709\u56fe\u7247","\u65e0\u56fe\u7247"],"marker":{"colors":["#2563EB","#D4D4D4"]},"textfont":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":14},"textinfo":"label+percent+value","values":[3570,97],"type":"pie"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u56fe5.1.2: \u6709\u002f\u65e0\u4e0a\u4f20\u56fe\u7247\u6bd4\u4f8b"},"xaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":""}},"yaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":""}},"font":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":11},"margin":{"l":80,"r":40,"t":80,"b":60},"height":500},                        {"responsive": true}                    )                };            </script>        </div>
+<div class="chart-note"><p><strong>数据处理：</strong>基于 image_count > 0 判定"有图片"类别（至少一张上传参考图）。数据来源同图 5.1.1。</p></div>
+<div class="analysis-text">
+    <h3>1.5.2 图片与文本量相关性</h3>
+    <p>Session 深度（平均图片数 vs 每轮平均 Prompt 字数）：Pearson r = 0.151（p = 0.0021），Spearman ρ = 0.103（p = 0.0372）。</p>
+    <p>Session 轮次（平均图片数 vs Session 轮次数）：Pearson r = 0.109（p = 0.0265），Spearman ρ = 0.234（p = 0.0000）。</p>
+    <p>交互级别（上传图片数 vs 单条 Prompt 字数）：Pearson r = 0.318（p = 0.0000），Spearman ρ = 0.161（p = 0.0000）。</p>
+    <p><strong>口径说明：</strong>为避免"总字数随轮次累计"造成的虚假相关，Session 级别的图片与文本均统一取<strong>每轮平均值</strong>（而非 Session 累计总量）。受样本量较大影响，三个维度的相关在统计上均达到显著（p 均 &lt; 0.05），但相关强度普遍较弱（|r| 约 0.10—0.32，其中交互级别最高，Pearson r = 0.32）。这表明上传图片较多的交互往往伴随略长的 Prompt，但关联强度有限——图片主要承载相对独立于文本篇幅与交互深度的设计意图信息，而非与之高度耦合。</p>
+</div>
+<div class="analysis-text">
+<h3>1.5.3 异常案例分析</h3>
+<p>以下展示图片使用模式中的极端案例，点击展开查看详情。</p>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">高频图片上传 Session（Top 5，按单轮最大图片数排序）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_018__S034</code>
+        <span class="oc-metric">单轮最多: <strong>5 张</strong> | 共 <strong>15 张</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_018 | 轮次: 3 轮 | 平均 5.0 张/轮</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_039__S001</code>
+        <span class="oc-metric">单轮最多: <strong>5 张</strong> | 共 <strong>33 张</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_039 | 轮次: 8 轮 | 平均 4.1 张/轮</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_039__S006</code>
+        <span class="oc-metric">单轮最多: <strong>5 张</strong> | 共 <strong>66 张</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_039 | 轮次: 16 轮 | 平均 4.1 张/轮</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_010__S003</code>
+        <span class="oc-metric">单轮最多: <strong>4 张</strong> | 共 <strong>4 张</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_010 | 轮次: 1 轮 | 平均 4.0 张/轮</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_010__S006</code>
+        <span class="oc-metric">单轮最多: <strong>4 张</strong> | 共 <strong>8 张</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_010 | 轮次: 2 轮 | 平均 4.0 张/轮</div>
+</div></div>
+</details>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">纯文本交互 Session（无上传图片，按轮次数 Top 5）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_008__S001</code>
+        <span class="oc-metric">纯文本轮次: <strong>11 轮</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_008</div>
+    <div class="oc-excerpts"><span class="ex-round">首轮</span><span class="ex-text">设计一张体育公园主题效果图。主体是足球场，三面被地形环绕，坡地上有座凳可以当作看台。一侧是河流和岛，河边有步道和散步的人群。背景是树林，远景是城市居住区。</span></div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_018__S025</code>
+        <span class="oc-metric">纯文本轮次: <strong>7 轮</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_018</div>
+    <div class="oc-excerpts"><span class="ex-round">首轮</span><span class="ex-text">生成一张竹林效果图，里面有竹子编织成的龙猫</span></div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_018__S022</code>
+        <span class="oc-metric">纯文本轮次: <strong>6 轮</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_018</div>
+    <div class="oc-excerpts"><span class="ex-round">首轮</span><span class="ex-text">生成写实渲染风格的效果图。一条竹林中的蜿蜒的曲线园路，两侧是茂密的竹林，道路两侧有竹篱笆。中国游客。细腻的材质，写实的渲染风格效果图，细腻的光影，mir风格，真实而自然的光照效果，晴天。</span></div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_022__S025</code>
+        <span class="oc-metric">纯文本轮次: <strong>6 轮</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_022</div>
+    <div class="oc-excerpts"><span class="ex-round">首轮</span><span class="ex-text">山下大型游乐场，史诗级电影画面，人视角，广角全景，壮观震撼，电影级光影，4K 超高清，真实质感，群山环绕，光影层次丰富，动态氛围，细节极致，宏大叙事感，中式建筑风格</span></div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_031__S022</code>
+        <span class="oc-metric">纯文本轮次: <strong>5 轮</strong></span>
+    </div>
+    <div class="oc-meta">用户: user_031</div>
+    <div class="oc-excerpts"><span class="ex-round">首轮</span><span class="ex-text">帮我生成一张效果图，内容是一片春天的水杉林下长满了二月兰，图中间一条4米宽的蓝色沥青路延伸到远方，沥青两边有白线，中间有自行车道标志，路上有骑行和跑步的人；采用清晨光影，阳光射到林间；</span></div>
+</div></div>
+</details>
+</div>
+</section>

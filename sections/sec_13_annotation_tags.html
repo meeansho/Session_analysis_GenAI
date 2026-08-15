@@ -1,0 +1,193 @@
+<section id="sec13">
+<h2>2.5 附注标签分析</h2>
+
+<div class="section-summary">
+    <div class="summary-insight">
+        <p><strong>核心发现：</strong>附注标签共覆盖全部交互记录的51.6%。<strong>a-存疑（任务阶段存疑）</strong>是最常见的附注标记（1,174 次），与 B4 局部重绘高度关联，共同反映"在生成图上直接圈选修改"的迭代式交互习惯。</p>
+    </div>
+    <div class="summary-metrics">
+        <div class="summary-metric">
+            <div class="metric-value">52%</div>
+            <div class="metric-label">附带任一附注标签占比</div>
+        </div>
+        <div class="summary-metric">
+            <div class="metric-value">1,174</div>
+            <div class="metric-label">a-存疑 频次</div>
+        </div>
+    </div>
+</div>
+<div class="analysis-text">
+    <h3>2.5.1 Prompt 级附注标签频次分布</h3>
+    <p>除 A/B/C/D 四大正式标签体系外，标注方案还设置了附注标签，用于捕捉正式分类之外但具有分析价值的特殊情况：<strong>附注a</strong>（在效果图上改方案）、<strong>a-存疑</strong>（任务阶段判断存疑）、<strong>附注b</strong>（设计形式与做法参考）与<strong>B4</strong>（局部重绘）。全部 3,562 条交互记录中，共有 <strong>1,838</strong> 条（51.6%）至少携带一个附注标签。</p>
+</div>
+<div style="height:420px; width:100%;">                            <div id="04778640-64ea-47c1-89dd-868069173a28" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("04778640-64ea-47c1-89dd-868069173a28")) {                    Plotly.newPlot(                        "04778640-64ea-47c1-89dd-868069173a28",                        [{"marker":{"color":["#4F46E5","#6366F1","#818CF8","#A5B4FC"]},"text":["1,174\u003cbr\u003e(33.0%)","883\u003cbr\u003e(24.8%)","268\u003cbr\u003e(7.5%)","60\u003cbr\u003e(1.7%)"],"textposition":"outside","x":["a-\u5b58\u7591\uff08\u4efb\u52a1\u9636\u6bb5\u5b58\u7591\uff09","B4\uff08\u5c40\u90e8\u91cd\u7ed8\uff09","\u9644\u6ce8a\uff08\u5728\u6548\u679c\u56fe\u4e0a\u6539\u65b9\u6848\uff09","\u9644\u6ce8b\uff08\u8bbe\u8ba1\u5f62\u5f0f\u4e0e\u505a\u6cd5\u53c2\u8003\uff09"],"y":[1174,883,268,60],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u9644\u6ce8\u6807\u7b7e\u9891\u6b21\u5206\u5e03\uff08\u5360\u5168\u90e8\u4ea4\u4e92\u8bb0\u5f55\u6bd4\u4f8b\uff09"},"xaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u9644\u6ce8\u6807\u7b7e"}},"yaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u51fa\u73b0\u6b21\u6570"}},"font":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":11},"margin":{"l":80,"r":40,"t":80,"b":60},"height":420},                        {"responsive": true}                    )                };            </script>        </div>
+<div class="chart-note"><p><strong>数据处理：</strong>附注标签为在正式 A/B 标签基础上叠加的补充标记，占比以全部交互记录数为基数计算；各附注标签互不排斥，可与正式标签、彼此同时出现。</p></div>
+<div class="analysis-text">
+    <h3>2.5.2 附注标签共现分析</h3>
+    <p>附注标签从不单独出现，而是作为正式标签的补充说明同时标注。下面分别统计主要附注标签最常与哪些正式标签同时出现，以及彼此之间的相互共现情况。</p>
+</div>
+<p><strong>附注a 最常与以下 A 标签共现</strong>（基数：携带该附注标签的交互记录共 268 条）</p>
+    <table class="overview-table">
+        <thead><tr><th>标签</th><th>名称</th><th>共现次数</th><th>占比</th></tr></thead>
+        <tbody><tr><td><code>A3_2</code></td><td>画质与排版处理</td><td>241</td><td>89.9%</td></tr>
+<tr><td><code>A3_5</code></td><td>配景与要素修改</td><td>216</td><td>80.6%</td></tr>
+<tr><td><code>A2_1</code></td><td>材质与铺装替换</td><td>166</td><td>61.9%</td></tr>
+<tr><td><code>A2_3</code></td><td>形态、体量与空间关系调整</td><td>163</td><td>60.8%</td></tr>
+<tr><td><code>A3_1</code></td><td>光影与氛围调整</td><td>162</td><td>60.4%</td></tr>
+<tr><td><code>A2_2</code></td><td>局部设计对象增删替换</td><td>123</td><td>45.9%</td></tr>
+</tbody>
+    </table>
+<p><strong>附注b 最常与以下 B 标签共现</strong>（基数：携带该附注标签的交互记录共 60 条）</p>
+    <table class="overview-table">
+        <thead><tr><th>标签</th><th>名称</th><th>共现次数</th><th>占比</th></tr></thead>
+        <tbody><tr><td><code>B1_2</code></td><td>局部对象增删调整</td><td>50</td><td>83.3%</td></tr>
+<tr><td><code>B1_5</code></td><td>视角与空间结构引导</td><td>42</td><td>70.0%</td></tr>
+<tr><td><code>B1_4</code></td><td>材质与色彩引导</td><td>35</td><td>58.3%</td></tr>
+<tr><td><code>B1_3</code></td><td>风格与氛围引导</td><td>29</td><td>48.3%</td></tr>
+<tr><td><code>B3_2</code></td><td>形体与轮廓约束</td><td>27</td><td>45.0%</td></tr>
+<tr><td><code>B2_2</code></td><td>氛围、画风与表达样式参考</td><td>26</td><td>43.3%</td></tr>
+</tbody>
+    </table>
+<p><strong>B4（局部重绘）最常与以下 B 标签共现</strong>（基数：携带该附注标签的交互记录共 883 条）</p>
+    <table class="overview-table">
+        <thead><tr><th>标签</th><th>名称</th><th>共现次数</th><th>占比</th></tr></thead>
+        <tbody><tr><td><code>B1_2</code></td><td>局部对象增删调整</td><td>825</td><td>93.4%</td></tr>
+<tr><td><code>B1_3</code></td><td>风格与氛围引导</td><td>364</td><td>41.2%</td></tr>
+<tr><td><code>B1_4</code></td><td>材质与色彩引导</td><td>291</td><td>33.0%</td></tr>
+<tr><td><code>B1_5</code></td><td>视角与空间结构引导</td><td>285</td><td>32.3%</td></tr>
+<tr><td><code>B1_6</code></td><td>图幅与画面比例引导</td><td>252</td><td>28.5%</td></tr>
+<tr><td><code>B3_2</code></td><td>形体与轮廓约束</td><td>167</td><td>18.9%</td></tr>
+</tbody>
+    </table>
+<p><strong>附注标签彼此之间的共现情况</strong>：</p>
+<table class="overview-table">
+    <thead><tr><th>标签组合</th><th>共现次数</th><th>占全部交互比</th></tr></thead>
+    <tbody><tr><td>附注a（在效果图上改方案） × B4（局部重绘）</td><td>45</td><td>1.26%</td></tr>
+<tr><td>附注a（在效果图上改方案） × 附注b（设计形式与做法参考）</td><td>21</td><td>0.59%</td></tr>
+<tr><td>B4（局部重绘） × 附注b（设计形式与做法参考）</td><td>17</td><td>0.48%</td></tr>
+</tbody>
+</table>
+<div class="analysis-text"><p><strong>值得注意：</strong>附注a 最常与 <strong>画质与排版处理（A3_2）</strong>同时出现，说明“在效果图上改方案”的操作大多落在局部设计对象的增删替换或形态调整上。B4（局部重绘）最常与 <strong>局部对象增删调整（B1_2）</strong>同时出现，表明局部重绘绝大多数场景下仍配合明确的语义指令。附注a 与 B4 同时出现达 <strong>45</strong> 次，二者高度关联——用户常常一边在效果图上圈出要改的区域（附注a），一边要求对该区域做局部重绘（B4），刻画了“所见即所改”的迭代式交互模式。</p></div>
+<div class="analysis-text">
+    <h3>2.5.3 Session 级附注标签渗透率</h3>
+    <p>从 Session 维度分析：一个 Session 内只要有任一 Prompt 涉及某附注标签，即视为该 Session 使用了该附注标签。</p>
+</div>
+<div style="height:420px; width:100%;">                            <div id="916f1b1e-a8b1-4653-8814-297d33178c1e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("916f1b1e-a8b1-4653-8814-297d33178c1e")) {                    Plotly.newPlot(                        "916f1b1e-a8b1-4653-8814-297d33178c1e",                        [{"marker":{"color":["#4F46E5","#6366F1","#818CF8","#A5B4FC"]},"text":["186\u003cbr\u003e(45.3%)","144\u003cbr\u003e(35.0%)","71\u003cbr\u003e(17.3%)","14\u003cbr\u003e(3.4%)"],"textposition":"outside","x":["a-\u5b58\u7591\uff08\u4efb\u52a1\u9636\u6bb5\u5b58\u7591\uff09","B4\uff08\u5c40\u90e8\u91cd\u7ed8\uff09","\u9644\u6ce8a\uff08\u5728\u6548\u679c\u56fe\u4e0a\u6539\u65b9\u6848\uff09","\u9644\u6ce8b\uff08\u8bbe\u8ba1\u5f62\u5f0f\u4e0e\u505a\u6cd5\u53c2\u8003\uff09"],"y":[186,144,71,14],"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"size":18,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u9644\u6ce8\u6807\u7b7e Session \u6e17\u900f\u7387"},"xaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u9644\u6ce8\u6807\u7b7e"}},"yaxis":{"title":{"font":{"size":13,"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif"},"text":"\u6d89\u53ca\u7684Session\u6570"}},"font":{"family":"Microsoft YaHei, SimHei, PingFang SC, sans-serif","size":11},"margin":{"l":80,"r":40,"t":80,"b":60},"height":420},                        {"responsive": true}                    )                };            </script>        </div>
+<div class="chart-note"><p><strong>数据处理：</strong>渗透率 = 包含该附注标签的 Session 数 / 总 Session 数（411）。一个 Session 内同一标签出现多次只计一次。</p></div>
+<div class="analysis-text">
+    <h3>2.5.4 典型案例展示</h3>
+    <p>为直观理解附注标签的实际使用场景，下方分别展示各标签的真实案例，点击展开查看。</p>
+</div>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">附注a（在效果图上改方案） 案例示例（共 268 次）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_007__S005</code>
+        <span class="oc-metric">标签: <strong>附注a（在效果图上改方案）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">优化这张效果图，保留建筑细节和拍摄角度不变,草坪上添加活动人群,场地坐凳上添加休憩人群，将树木、野草、野花生成更真实的效果，明媚的光线，电影级别的光线。</span></div>
+    <div class="oc-meta">判断理由：效果图优化,保留细节并添加人群；植物铺装景观为主</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_008__S014</code>
+        <span class="oc-metric">标签: <strong>附注a（在效果图上改方案）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">把图片渲染成为大师级景观效果图，图中建筑模型修改为真实的建筑，建筑立面材料主要是玻璃和冲孔钢板，保持建筑立面的设计不变。。取消图中的竹子，把建筑前面的树修复成真实的树。道路上的元素不变。保持图片的大小和比例不变。</span></div>
+    <div class="oc-meta">判断理由：渲染转换并修改材质配景,保持设计；修改建筑立面材质</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_009__S002</code>
+        <span class="oc-metric">标签: <strong>附注a（在效果图上改方案）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">图1建筑效果图鸟瞰视角不变、建筑体积体量不变，要真实比例。融合图2红线外的周边环境，去掉图1建筑周边的彩色线。只对图1白色建筑立面进行修改，新中式坡屋顶立体多首层，屋顶叠落退台层叠，立面融合更多的玻璃幕墙、深灰褐色木质屋...<span class="ex-tooltip">图1建筑效果图鸟瞰视角不变、建筑体积体量不变，要真实比例。融合图2红线外的周边环境，去掉图1建筑周边的彩色线。只对图1白色建筑立面进行修改，新中式坡屋顶立体多首层，屋顶叠落退台层叠，立面融合更多的玻璃幕墙、深灰褐色木质屋顶，突出木质纹理感，暖色调，午后阳光，建筑色彩庄重、商业氛围浓厚。建筑前有一条马路。玻璃反光，现代感，活力。</span></span></div>
+    <div class="oc-meta">判断理由：效果图上改立面屋顶并融合周边环境；建筑立面与体量修改</div>
+    <div class="oc-meta">置信度：0.87</div>
+</div></div>
+</details>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">a-存疑（任务阶段存疑） 案例示例（共 1,174 次）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_001__S004</code>
+        <span class="oc-metric">标签: <strong>a-存疑（任务阶段存疑）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">在这张图上加上随风飘扬的镖局旗帜。大街上有穿现代服饰的游客和古装服饰的npc  ，自然光夜景(Mobile phone photo; realistic, high detail, 8K resolution, vibr...<span class="ex-tooltip">在这张图上加上随风飘扬的镖局旗帜。大街上有穿现代服饰的游客和古装服饰的npc  ，自然光夜景(Mobile phone photo; realistic, high detail, 8K resolution, vibrant festive atmosphere, surrealism, Guochao style; no additional architecture added; original spatial layout preserved.) 比例透视正确 真实照片光影质感 The scene shifts to summer,  martial arts-themed decorations, creating a lively atmosphere. There are stylishly dressed young people, families, and NPCs in martial arts costumes. The eveningscene is a high-quality, photographic evening view, capturing the vibrant atmosphere of martial arts and the trendy style. Landscape narrative, realistic post-digital style, high-definition cutout aesthetic. Sheltered Shadow &amp; Warm Activity. [Mood]: Dramatic, Precise, Lived-in, Sophisticated.</span></span></div>
+    <div class="oc-meta">判断理由：增加旗帜人物并保持建筑布局；大街氛围配景</div>
+    <div class="oc-meta">置信度：0.85</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_002__S001</code>
+        <span class="oc-metric">标签: <strong>a-存疑（任务阶段存疑）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">将图片中画红圈的桥去掉，植物保持不变</span></div>
+    <div class="oc-meta">判断理由：删桥并保持植物；删桥保植物属景观</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_004__S001</code>
+        <span class="oc-metric">标签: <strong>a-存疑（任务阶段存疑）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">图片整体保持不变，远景的建筑保持现有透视角度，仅把屋顶换成灰色坡屋顶，墙体为白墙</span></div>
+    <div class="oc-meta">判断理由：换屋顶墙体并保持视角；建筑屋顶墙体修改</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div></div>
+</details>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">附注b（设计形式与做法参考） 案例示例（共 60 次）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_008__S016</code>
+        <span class="oc-metric">标签: <strong>附注b（设计形式与做法参考）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">把图1的绿化地块，按照图2的设计和植物布局渲染成大师级景观效果图。图中周边的厂房和行道树保持不变。三角形绿地内，以开阔的自然草坪为主，草坪顺势而下，然后舒展。草坪之上散布着樱花树，樱花树位置保持图2位置不变。樱花树后面是...<span class="ex-tooltip">把图1的绿化地块，按照图2的设计和植物布局渲染成大师级景观效果图。图中周边的厂房和行道树保持不变。三角形绿地内，以开阔的自然草坪为主，草坪顺势而下，然后舒展。草坪之上散布着樱花树，樱花树位置保持图2位置不变。樱花树后面是背景林，由香樟树和水杉树组成。整体画面协调，树的比例和大小接近真实。图片的比例和视角不变。</span></span></div>
+    <div class="oc-meta">判断理由：修改地块植物布局保持厂房视角比例；三角绿地景观为主</div>
+    <div class="oc-meta">置信度：0.80</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_018__S013</code>
+        <span class="oc-metric">标签: <strong>附注b（设计形式与做法参考）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">根据这张图，重新设计这个双层树状造型的观景平台，下层是和树状结构相结合的小型商店，可以参考图上的方式。中间是观景平台，边缘有栏杆。最上面一层是木制树状屋顶。崭新的木材质</span></div>
+    <div class="oc-meta">判断理由：参考图重设计观景平台商业组合；观景平台景观设施</div>
+    <div class="oc-meta">置信度：0.85</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_025__S002</code>
+        <span class="oc-metric">标签: <strong>附注b（设计形式与做法参考）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">坡道和扶手样式参考图2，把照片中示意的红色线变成坡道，绿色线变成残疾人坡道扶手，画面其他地方不做改变。出图时千万不要改变图纸长宽比例大小。</span></div>
+    <div class="oc-meta">判断理由：照片中加坡道扶手并参考图2样式；景观元素为主</div>
+    <div class="oc-meta">置信度：0.86</div>
+</div></div>
+</details>
+<details class="outlier-panel">
+    <summary class="outlier-toggle">B4（局部重绘） 案例示例（共 883 次）</summary>
+    <div class="outlier-cards"><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_001__S002</code>
+        <span class="oc-metric">标签: <strong>B4（局部重绘）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">将画面中的红色区域改为自然生长的芦苇，与环境和谐统一</span></div>
+    <div class="oc-meta">判断理由：局部红色区域改为自然芦苇；红色区域改植物</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_002__S001</code>
+        <span class="oc-metric">标签: <strong>B4（局部重绘）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">将图片中画红圈的桥去掉，植物保持不变</span></div>
+    <div class="oc-meta">判断理由：删桥并保持植物；删桥保植物属景观</div>
+    <div class="oc-meta">置信度：0.90</div>
+</div><div class="outlier-card">
+    <div class="oc-header">
+        <code class="oc-sid">user_003__S005</code>
+        <span class="oc-metric">标签: <strong>B4（局部重绘）</strong></span>
+    </div>
+    <div class="oc-excerpts"><span class="ex-round">Prompt</span><span class="ex-text">红色区域内的植物去掉，换成大草坪，草坪上种植一些樱花树。</span></div>
+    <div class="oc-meta">判断理由：红色区域植物替换为草坪樱花；植物草坪草坡调整</div>
+    <div class="oc-meta">置信度：0.95</div>
+</div></div>
+</details>
+</section>
