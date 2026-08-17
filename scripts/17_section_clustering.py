@@ -9,7 +9,7 @@ from plotly.subplots import make_subplots
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -266,14 +266,32 @@ charts.append(f'''<div class="analysis-text">
     <tbody>{name_rows}</tbody>
 </table>''')
 
-charts.append('''<div class="analysis-text">
+# 为每种可能的聚类命名准备对应的解读文字
+cluster_descriptions = {
+    "快速出图型": '轮次少、相似度低——用户发一两条明确指令即获得满意结果，代表 AI 生图"一击即中"的理想场景。',
+    "深度打磨型": '轮次多、相似度高——用户在同一方向上反复微调，Session 拉长但意图不变，反映对细节的高要求和 AI 精度的不足。',
+    "参考驱动型": '图片数高、B2/B3 渗透率高——用户通过上传参考图来引导生成，是设计师"找灵感→AI落地"的典型模式。',
+    "综合探索型": '各维度均衡、无明显偏向——用户在一个 Session 中尝试多种操作，可能处于"不确定AI能做什么"的探索阶段。',
+    "精准指令型": '轮次少但 Prompt 较长——用户通过详细的文字描述精确传达需求，一次性给出充分信息以减少迭代。',
+    "反复微调型": '相似度高、轮次中等——用户在相近方向上持续调整细节参数，体现对生成结果的精细打磨。',
+    "局部精修型": 'B4 渗透率高——用户频繁使用局部编辑功能，对生成结果进行针对性的区域修改。',
+    "混合模式0": '综合运用多种操作方式，无单一突出特征。',
+    "混合模式1": '综合运用多种操作方式，无单一突出特征。',
+    "混合模式2": '综合运用多种操作方式，无单一突出特征。',
+    "混合模式3": '综合运用多种操作方式，无单一突出特征。',
+}
+
+# 根据实际命名结果动态生成解读列表
+interpret_items = ""
+for i in range(K):
+    name = cluster_names[i]
+    desc = cluster_descriptions.get(name, "该类型用户呈现出独特的使用模式组合。")
+    interpret_items += f'        <li><strong>{name}</strong>：{desc}</li>\n'
+
+charts.append(f'''<div class="analysis-text">
     <p><strong>解读：</strong></p>
     <ul>
-        <li><strong>快速出图型</strong>：轮次少、相似度低——用户发一两条明确指令即获得满意结果，代表 AI 生图"一击即中"的理想场景。</li>
-        <li><strong>深度打磨型</strong>：轮次多、相似度高——用户在同一方向上反复微调，Session 拉长但意图不变，反映对细节的高要求和 AI 精度的不足。</li>
-        <li><strong>参考驱动型</strong>：图片数高、B2/B3 渗透率高——用户通过上传参考图来引导生成，是设计师"找灵感→AI落地"的典型模式。</li>
-        <li><strong>综合探索型</strong>：各维度均衡、无明显偏向——用户在一个 Session 中尝试多种操作，可能处于"不确定AI能做什么"的探索阶段。</li>
-    </ul>
+{interpret_items}    </ul>
 </div>''')
 charts.append(chart_note("聚类特征：轮次数、平均Prompt长度（混合字数）、平均图片数、相邻Prompt相似度均值、生成耗时、A1-A3/B1-B4渗透率共12维。使用StandardScaler标准化后K-Means(K=4)聚类。"))
 

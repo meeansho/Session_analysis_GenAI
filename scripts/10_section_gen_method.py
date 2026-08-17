@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -109,10 +109,20 @@ bottom_b_tag = level2_counts.index[-1]
 top_b_pct = level2_counts.iloc[0] / len(formal_b) * 100
 bottom_b_pct = level2_counts.iloc[-1] / len(formal_b) * 100
 
+# 根据top/bottom标签所属一级分类动态生成解读
+if top_b_tag.startswith("B1"):
+    b_top_insight = 'AI 生图整体呈现"语义驱动为主"的特征——用户主要通过自然语言指令控制生成内容。'
+elif top_b_tag.startswith("B2"):
+    b_top_insight = 'AI 生图中用户最依赖"风格参考"方式——通过上传案例图片引导生成风格。'
+elif top_b_tag.startswith("B3"):
+    b_top_insight = 'AI 生图中用户最依赖"结构约束"方式——通过底图/线稿等精确控制空间关系。'
+else:
+    b_top_insight = 'AI 生图中用户的干预方式呈现明显的偏好特征。'
+
 charts.append(f'''<div class="analysis-text">
     <h3>2.3.2 Prompt 级 B 标签二级子类频次排序</h3>
     <p>各具体干预方式按频次降序排列，揭示用户最常用的生图干预手段。</p>
-    <p><strong>值得注意：</strong><strong>{B_NAMES.get(top_b_tag, B_NAMES.get(top_b_tag.upper(), top_b_tag))}</strong>占比最高（{top_b_pct:.1f}%），<strong>{B_NAMES.get(bottom_b_tag, B_NAMES.get(bottom_b_tag.upper(), bottom_b_tag))}</strong>占比最低（仅 {bottom_b_pct:.1f}%）。这说明用户在交互中最常见的做法是基于文字直接对局部对象做增删调整，而很少通过底图/线稿去做精确的空间结构与位置关系约束——AI 生图整体呈现"语义驱动为主、结构级约束为辅"的特征。</p>
+    <p><strong>值得注意：</strong><strong>{B_NAMES.get(top_b_tag, B_NAMES.get(top_b_tag.upper(), top_b_tag))}</strong>占比最高（{top_b_pct:.1f}%），<strong>{B_NAMES.get(bottom_b_tag, B_NAMES.get(bottom_b_tag.upper(), bottom_b_tag))}</strong>占比最低（仅 {bottom_b_pct:.1f}%）。{b_top_insight}</p>
 </div>''')
 
 def color_for_b(tag):
@@ -139,7 +149,8 @@ charts.append(chart_note("仅统计正式 B 标签，排除未分类标记。"))
 # B4（局部重绘）频次
 b4_count = formal_b[formal_b.str.upper() == "B4"].shape[0]
 total_with_b = df["干预通道B"].notna().sum()
-b4_pct = b4_count / total_with_b * 100
+b4_pct = b4_count / len(formal_b) * 100  # 与B1占比使用相同分母（tag频次）
+b4_prompt_pct = b4_count / total_with_b * 100  # prompt级渗透率（辅助说明）
 
 # ============================================================
 # 2.3.3 典型案例对比：高频 vs 低频干预方式
@@ -315,17 +326,20 @@ if b_high_intense and b_low_intense:
 #============================================================
 # 组装 section HTML
 # ============================================================
+# 动态确定占比最高的一级分类
+top_l1_b = level1_counts.idxmax() if len(level1_counts) > 0 else "N/A"
+top_l1_b_pct = level1_counts.max() / len(formal_b) * 100 if len(formal_b) > 0 else 0
 b1_pct = level1_counts.get("B1. 文生图（纯语义）", 0) / len(formal_b) * 100
 
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>纯语义文生图（B1）是最主要的干预通道，占比{b1_pct:.0f}%，说明用户主要通过自然语言指令驱动 AI 生图。风格迁移（B2）和空间结构（B3）作为辅助手段使用频次较低，局部重绘（B4）占{b4_pct:.1f}%。</p>
+        <p><strong>核心发现：</strong>{top_l1_b}是最主要的干预通道，占全部 B 标签频次的{top_l1_b_pct:.0f}%，说明用户主要通过自然语言指令驱动 AI 生图。局部重绘（B4）虽在标签频次中仅占{b4_pct:.1f}%，但渗透了{b4_prompt_pct:.1f}%的交互记录，是最主要的非纯语义干预手段。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">
-            <div class="metric-value">{b1_pct:.0f}%</div>
-            <div class="metric-label">B1纯语义占比</div>
+            <div class="metric-value">{top_l1_b_pct:.0f}%</div>
+            <div class="metric-label">{top_l1_b}占比</div>
         </div>
         <div class="summary-metric">
             <div class="metric-value">{b4_count}</div>

@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -49,7 +49,7 @@ charts = []
 # 数据口径说明：Part 2 与 Part 1 数据量关系
 # ============================================================
 charts.append(f'''<div class="analysis-text">
-    <p><strong>数据口径说明：</strong>从本节起，Part 2 的统计基于<strong>打标数据集</strong>（经人工抽检订正）。打标环节仅针对<strong>生成成功（success=1）</strong>的交互进行四维标注——生成失败（success=0）的请求未产生有效图片输出，无法进行干预方式、设计领域等标注，因此未纳入打标范围。本数据集共 {total_prompts:,} 条交互记录，覆盖 Part 1 中几乎全部生成成功的交互（Part 1 success=1 共 3,563 条），口径基本对齐。</p>
+    <p><strong>数据口径说明：</strong>从本节起，Part 2 的统计基于<strong>打标数据集</strong>（经人工抽检订正）。打标环节仅针对<strong>生成成功（success=1）</strong>的交互进行四维标注——生成失败（success=0）的请求未产生有效图片输出，无法进行干预方式、设计领域等标注，因此未纳入打标范围。本数据集共 {total_prompts:,} 条交互记录，与 Part 1 中生成成功的交互（success=1 共 3,563 条）相比少 1 条：该条记录的 Prompt 内容存在错误（仅含一个语义不明的字符），人工核查时判定为无效输入并从打标数据集中剔除，其余口径完全对齐。</p>
 </div>''')
 
 # ============================================================

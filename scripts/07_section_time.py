@@ -9,7 +9,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 PROCESSED_DIR = DATA_DIR / "processed_data"
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)

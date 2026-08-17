@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -113,13 +113,14 @@ b4_a2 = ct_ab_pct.loc["A2", "B4"]
 b2_a1 = ct_ab_pct.loc["A1", "B2"]
 b2_a2 = ct_ab_pct.loc["A2", "B2"]
 
+b4_trend = "升至" if b4_a2 > b4_a1 else "降至"
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>关键发现：</strong></p>
     <ul>
         <li><strong>A1（概念生成）阶段</strong>：B1 纯语义占比高达 <strong>{b1_a1:.0f}%</strong>，B4 局部重绘仅 {b4_a1:.0f}%——概念探索阶段几乎完全依赖文字描述，因为此时还没有已生成的图可供局部修改。</li>
-        <li><strong>A2/A3 阶段</strong>：B4 局部重绘升至 <strong>{b4_a2:.0f}%</strong>——进入深化和后期后，用户有了前序生成的图，可以用局部重绘进行精细调整。</li>
+        <li><strong>A2/A3 阶段</strong>：B4 局部重绘{b4_trend} <strong>{b4_a2:.0f}%</strong>——进入深化和后期后，用户有了前序生成的图，可以用局部重绘进行精细调整。</li>
         <li><strong>B2 风格迁移</strong>在 A1（{b2_a1:.0f}%）和 A2（{b2_a2:.0f}%）中均有使用——无论是初始概念还是方案深化，风格参考都是重要的辅助手段。</li>
-        <li>整体呈现<strong>"前期靠语义，后期靠重绘+参考"</strong>的干预方式演进模式。</li>
     </ul>
 </div>''')
 
@@ -169,13 +170,22 @@ d3_a3 = ct_ad_pct.loc["A3", "D3"]
 d5_a3 = ct_ad_pct.loc["A3", "D5"]
 d5_a1 = ct_ad_pct.loc["A1", "D5"]
 
+# 动态判断变化方向
+d2_trend = "降至" if d2_a1 > d2_a3 else "升至"
+d3_trend = "升至" if d3_a3 > d3_a1 else "降至"
+d5_trend = "升至" if d5_a3 > d5_a1 else "降至"
+
+# 动态解读
+d2_note = "概念阶段更多涉及设施的整体布局和形式探索。" if d2_a1 > d2_a3 else "后期阶段对设施的细节调整需求更多。"
+d3_note = "植被更多在后期的配景修改中被操作（添加/调整绿化）。" if d3_a3 > d3_a1 else "概念阶段即需要植被来传达整体氛围。"
+d5_note = "人物/配景物品是后期渲染修饰阶段才大量添加的。" if d5_a3 > d5_a1 else "人物配景在各阶段使用较均衡。"
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>关键发现：</strong></p>
     <ul>
-        <li><strong>D2 景观设施</strong>在 A1 阶段占比最高（{d2_a1:.0f}%），到 A3 阶段降至 {d2_a3:.0f}%——概念阶段更多涉及设施的整体布局和形式探索。</li>
-        <li><strong>D3 生态植被</strong>从 A1（{d3_a1:.0f}%）升至 A3（{d3_a3:.0f}%）——植被更多在后期的配景修改中被操作（添加/调整绿化）。</li>
-        <li><strong>D5 人物配景</strong>从 A1（{d5_a1:.0f}%）升至 A3（{d5_a3:.0f}%）——人物/配景物品是最后一步的渲染修饰阶段才大量添加的。</li>
-        <li>整体模式：概念阶段操作"大件"（设施），后期阶段操作"小件"（植被、人物）。</li>
+        <li><strong>D2 景观设施</strong>在 A1 阶段占 {d2_a1:.0f}%，到 A3 阶段{d2_trend} {d2_a3:.0f}%——{d2_note}</li>
+        <li><strong>D3 生态植被</strong>从 A1（{d3_a1:.0f}%）{d3_trend} A3（{d3_a3:.0f}%）——{d3_note}</li>
+        <li><strong>D5 人物配景</strong>从 A1（{d5_a1:.0f}%）{d5_trend} A3（{d5_a3:.0f}%）——{d5_note}</li>
     </ul>
 </div>''')
 
@@ -226,12 +236,33 @@ d1_b1 = ct_bd_pct.loc["B1", "D1"]
 d2_b2 = ct_bd_pct.loc["B2", "D2"]
 d2_b1 = ct_bd_pct.loc["B1", "D2"]
 
+# 动态判断比较关系，避免硬编码"高于"导致事实性错误
+cmp_d4 = "高于" if d4_b3 > d4_b1 else "低于"
+cmp_d1 = "高于" if d1_b3 > d1_b1 else "低于"
+cmp_d2 = "高于" if d2_b2 > d2_b1 else "低于"
+
+# 根据实际数据关系生成合理的解读
+if d4_b3 > d4_b1:
+    note_d4 = "水体/滨水场景的空间关系复杂，更依赖结构底图约束来控制生成效果。"
+else:
+    note_d4 = "水体/滨水场景在纯语义通道中占比更高，说明部分用户仍尝试用文字描述水体效果。"
+
+if d1_b3 > d1_b1:
+    note_d1 = "建筑的形体和透视需要精确的线稿/底图约束，纯语义难以传达复杂的空间关系。"
+else:
+    note_d1 = "建筑空间在纯语义通道中占比更高，反映纯语义描述仍是建筑类任务最常用的起点。"
+
+if d2_b2 > d2_b1:
+    note_d2 = "景观设施的形式选择（廊架样式、座椅风格等）天然适合通过上传参考案例来引导。"
+else:
+    note_d2 = "景观设施在纯语义通道中占比更高，说明多数用户通过文字描述即可传达设施需求。"
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>关键发现：</strong></p>
     <ul>
-        <li><strong>B3 空间结构约束 × D4 水体滨水</strong>：D4 在 B3 中占比 {d4_b3:.1f}%，高于 B1 中的 {d4_b1:.1f}%——水体/滨水场景的空间关系复杂，更依赖结构底图约束来控制生成效果。</li>
-        <li><strong>B3 空间结构约束 × D1 建筑空间</strong>：D1 在 B3 中占比 {d1_b3:.1f}%，高于 B1 中的 {d1_b1:.1f}%——建筑的形体和透视需要精确的线稿/底图约束，纯语义难以传达复杂的空间关系。</li>
-        <li><strong>B2 风格迁移 × D2 景观设施</strong>：D2 在 B2 中占比 {d2_b2:.1f}%，高于 B1 中的 {d2_b1:.1f}%——景观设施的形式选择（廊架样式、座椅风格等）天然适合通过上传参考案例来引导。</li>
+        <li><strong>B3 空间结构约束 × D4 水体滨水</strong>：D4 在 B3 中占比 {d4_b3:.1f}%，{cmp_d4} B1 中的 {d4_b1:.1f}%——{note_d4}</li>
+        <li><strong>B3 空间结构约束 × D1 建筑空间</strong>：D1 在 B3 中占比 {d1_b3:.1f}%，{cmp_d1} B1 中的 {d1_b1:.1f}%——{note_d1}</li>
+        <li><strong>B2 风格迁移 × D2 景观设施</strong>：D2 在 B2 中占比 {d2_b2:.1f}%，{cmp_d2} B1 中的 {d2_b1:.1f}%——{note_d2}</li>
         <li>整体模式：<strong>需要精确空间控制的对象（建筑、水体）更依赖结构约束（B3）</strong>；需要明确风格的对象（设施）更依赖风格参考（B2）；形态灵活的对象（植被、人物）用纯语义（B1）即可描述。</li>
     </ul>
 </div>''')
@@ -285,7 +316,7 @@ charts.append(chart_note("每条交互记录的A/B/D标签分别展开为一级�
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>四维标签之间存在显著的关联模式——A1 概念阶段几乎完全依赖纯语义（B1={b1_a1:.0f}%），进入 A2/A3 后 B4 局部重绘升至 {b4_a2:.0f}%，呈现"前期靠语义、后期靠重绘"的干预方式演进。操作对象上，概念阶段操作"大件"（设施），后期操作"小件"（植被/人物）。</p>
+        <p><strong>核心发现：</strong>四维标签之间存在显著的关联模式——A1 概念阶段几乎完全依赖纯语义（B1={b1_a1:.0f}%），进入 A2/A3 后 B4 局部重绘{b4_trend} {b4_a2:.0f}%。操作对象分布随任务阶段变化呈现明显差异。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">

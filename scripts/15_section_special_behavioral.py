@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第2.7 节：特殊类别分析（行为意义）—— 附注a/a-存疑/附注b/频繁重复 的标签画像"""
+"""第2.7 节：特殊类别分析（行为意义）—— 附注a/附注b/B4/频繁重复 的标签画像"""
 
 from pathlib import Path
 import html as html_mod
@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -50,7 +50,7 @@ df["b_list"] = df["干预通道B"].apply(split_tags)
 # ============================================================
 # 定义四种行为特殊类别
 # ============================================================
-# 附注a（含a-存疑）：在效果图上改方案 / 任务阶段存疑
+# 附注a（含存疑）：在效果图上改方案 / 任务阶段存疑
 annot_a_mask = df["a_list"].apply(lambda l: "a" in l or "a-存疑" in l)
 # 附注b：设计形式与做法参考
 annot_b_mask = df["b_list"].apply(lambda l: "b" in l)
@@ -64,7 +64,7 @@ freq_repeat_sessions = sess_high_sim_ratio[sess_high_sim_ratio > 0.8].index
 freq_repeat_mask = df["session_id"].isin(freq_repeat_sessions)
 
 categories = {
-    "附注a（在效果图上改方案，含a-存疑）": df[annot_a_mask],
+    "附注a（在效果图上改方案，含存疑）": df[annot_a_mask],
     "附注b（设计形式与做法参考）": df[annot_b_mask],
     "B4（局部重绘）": df[b4_mask],
     "频繁重复（Session内高重复度）": df[freq_repeat_mask],
@@ -80,7 +80,7 @@ charts = []
 # ============================================================
 charts.append(f'''<div class="analysis-text">
     <h3>2.8.1 行为特殊类别概览</h3>
-    <p>本节聚焦四类具有<strong>行为意义</strong>的特殊交互模式：前三类来自附注标签体系（附注a 含 a-存疑、附注b、B4 局部重绘），第四类"频繁重复"通过计算 Session 内前后 Prompt 的文本相似度识别。</p>
+    <p>本节聚焦四类具有<strong>行为意义</strong>的特殊交互模式：前三类来自附注标签体系（附注a 含存疑、附注b、B4 局部重绘），第四类"频繁重复"通过计算 Session 内前后 Prompt 的文本相似度识别。</p>
     <p><strong>频繁重复的定义：</strong>若某 Session 内超过 80% 的 Prompt 与其前一条的文本相似度 &gt; 0.8，则该 Session 被标记为"频繁重复"型——反映用户通过反复发送近似指令来微调 AI 输出的交互策略。</p>
 </div>''')
 
@@ -119,15 +119,15 @@ D_NAMES = {
     "D4": "D4 水体滨水", "D5": "D5 人物配景",
 }
 
-all_a = df["任务阶段A"].apply(split_tags).explode()
+all_a = df["任务阶段A"].apply(split_tags).explode().dropna()
 all_a_formal = all_a[all_a.str.match(r"^A\d")]
 baseline_a = all_a_formal.value_counts(normalize=True) * 100
 
-all_b = df["干预通道B"].apply(split_tags).explode()
+all_b = df["干预通道B"].apply(split_tags).explode().dropna()
 all_b_formal = all_b[all_b.str.match(r"^[Bb]\d")]
 baseline_b = all_b_formal.value_counts(normalize=True) * 100
 
-all_d = df["操作对象D"].apply(split_tags).explode()
+all_d = df["操作对象D"].apply(split_tags).explode().dropna()
 all_d_formal = all_d[all_d.str.match(r"^D\d")]
 baseline_d = all_d_formal.value_counts(normalize=True) * 100
 
@@ -142,7 +142,7 @@ for j, tag in enumerate(a_tag_order):
     heatmap_a[0, j] = baseline_a.get(tag, 0)
 
 for i, (name, subset) in enumerate(categories.items()):
-    sub_tags = subset["任务阶段A"].apply(split_tags).explode()
+    sub_tags = subset["任务阶段A"].apply(split_tags).explode().dropna()
     sub_formal = sub_tags[sub_tags.str.match(r"^A\d")]
     if len(sub_formal) > 0:
         sub_pct = sub_formal.value_counts(normalize=True) * 100
@@ -191,16 +191,27 @@ a_insight_items = "".join(
     f"<li><strong>{n}</strong>：{t} {d}（{v:+.1f}pp）</li>\n" for n, t, v, d in a_insights
 )
 
+a_insight_display = a_insight_items if a_insight_items else '<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>'
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 3pp，每类取最大偏差项）：</strong></p>
-    <ul>{a_insight_items if a_insight_items else "<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>"}</ul>
+    <ul>{a_insight_display}</ul>
     <p><strong>（2）解读：</strong></p>
-    <ol>
-        <li><strong>附注a（含a-存疑）</strong>：A2_2（局部增删）和 A3_5（配景修改）偏高——在已生成的效果图上做修改，本质是对现有方案的局部调整；a-存疑部分反映任务边界模糊的交互。</li>
-        <li><strong>附注b（设计形式与做法参考）</strong>：A1_2（方案转译）和 A2_1（材质铺装替换）偏高——提供"做法参考"时多涉及将设计意向翻译为具体材料/形式选择。</li>
-        <li><strong>B4（局部重绘）</strong>：A3_5（配景修改）和 A2_2（局部增删）偏高——局部重绘操作对应的任务本质就是在局部区域做配景/对象的精细调整。</li>
-        <li><strong>频繁重复</strong>：分布与全局接近——反复发送类似指令并非某类任务独有，各种任务阶段都可能出现"微调—不满意—再试"的循环。</li>
-    </ol>
+    <ol>''')
+
+# 动态生成A标签解读
+a_interp_items = ""
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = [(a_tag_order[j], heatmap_a[i+1, j] - baseline_a.get(a_tag_order[j], 0)) for j in range(len(a_tag_order))]
+    cat_diffs_all.sort(key=lambda x: abs(x[1]), reverse=True)
+    significant = [(t, d) for t, d in cat_diffs_all if abs(d) > 3]
+    if significant:
+        parts = ", ".join([f"{A_NAMES.get(t, t)}{'偏高' if d > 0 else '偏低'}（{d:+.1f}pp）" for t, d in significant[:2]])
+        a_interp_items += f"        <li><strong>{name}</strong>：{parts}。</li>\n"
+    else:
+        a_interp_items += f"        <li><strong>{name}</strong>：分布与全局基准接近，无显著偏差。</li>\n"
+
+charts.append(f'''{a_interp_items}    </ol>
 </div>''')
 
 # ============================================================
@@ -212,7 +223,7 @@ for j, tag in enumerate(b_tag_order):
     heatmap_b[0, j] = baseline_b.get(tag, 0)
 
 for i, (name, subset) in enumerate(categories.items()):
-    sub_tags = subset["干预通道B"].apply(split_tags).explode()
+    sub_tags = subset["干预通道B"].apply(split_tags).explode().dropna()
     sub_formal = sub_tags[sub_tags.str.match(r"^[Bb]\d")]
     if len(sub_formal) > 0:
         sub_pct = sub_formal.value_counts(normalize=True) * 100
@@ -261,16 +272,27 @@ b_insight_items = "".join(
     f"<li><strong>{n}</strong>：{t} {d}（{v:+.1f}pp）</li>\n" for n, t, v, d in b_insights
 )
 
+b_insight_display = b_insight_items if b_insight_items else '<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>'
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 3pp，每类取最大偏差项）：</strong></p>
-    <ul>{b_insight_items if b_insight_items else "<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>"}</ul>
+    <ul>{b_insight_display}</ul>
     <p><strong>（2）解读：</strong></p>
-    <ol>
-        <li><strong>附注a（含a-存疑）</strong>：B4（局部重绘）和 B1_2（局部增删）偏高——"在效果图上改"的操作手段主要是圈选局部区域做重绘或通过文字指令局部增删。</li>
-        <li><strong>附注b（设计形式与做法参考）</strong>：B2（风格迁移）系列偏高——"做法参考"本质是让 AI 参照某种设计范例来生成，属于风格迁移类操作。</li>
-        <li><strong>B4（局部重绘）</strong>：B4 本身占比 100%（因为定义即为 B4 标签命中），B1_2 等共现标签反映局部重绘通常配合语义指令。</li>
-        <li><strong>频繁重复</strong>：B1_2（局部增删）偏高——反复重发近似指令最常出现在"局部修改不满意→微调描述→再试"的场景中。</li>
-    </ol>
+    <ol>''')
+
+# 动态生成B标签解读
+b_interp_items = ""
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = [(b_tag_order[j], heatmap_b[i+1, j] - baseline_b.get(b_tag_order[j], 0)) for j in range(len(b_tag_order))]
+    cat_diffs_all.sort(key=lambda x: abs(x[1]), reverse=True)
+    significant = [(t, d) for t, d in cat_diffs_all if abs(d) > 3]
+    if significant:
+        parts = ", ".join([f"{B_NAMES.get(t, t)}{'偏高' if d > 0 else '偏低'}（{d:+.1f}pp）" for t, d in significant[:2]])
+        b_interp_items += f"        <li><strong>{name}</strong>：{parts}。</li>\n"
+    else:
+        b_interp_items += f"        <li><strong>{name}</strong>：分布与全局基准接近，无显著偏差。</li>\n"
+
+charts.append(f'''{b_interp_items}    </ol>
 </div>''')
 
 # ============================================================
@@ -282,7 +304,7 @@ for j, tag in enumerate(d_tag_order):
     heatmap_d[0, j] = baseline_d.get(tag, 0)
 
 for i, (name, subset) in enumerate(categories.items()):
-    sub_tags = subset["操作对象D"].apply(split_tags).explode()
+    sub_tags = subset["操作对象D"].apply(split_tags).explode().dropna()
     sub_formal = sub_tags[sub_tags.str.match(r"^D\d")]
     if len(sub_formal) > 0:
         sub_pct = sub_formal.value_counts(normalize=True) * 100
@@ -331,16 +353,27 @@ d_insight_items = "".join(
     f"<li><strong>{n}</strong>：{t} {d}（{v:+.1f}pp）</li>\n" for n, t, v, d in d_insights
 )
 
+d_insight_display = d_insight_items if d_insight_items else '<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>'
+
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 3pp，每类取最大偏差项）：</strong></p>
-    <ul>{d_insight_items if d_insight_items else "<li>各类别与基准偏差均 &lt; 3pp，分布接近。</li>"}</ul>
+    <ul>{d_insight_display}</ul>
     <p><strong>（2）解读：</strong></p>
-    <ol>
-        <li><strong>附注a（含a-存疑）</strong>：D3（生态植被）偏高——在已有效果图上最常修改的对象是植被（调整树木位置、更换植物品种等），因为植被是景观效果图中最易调整的元素。</li>
-        <li><strong>附注b（设计形式与做法参考）</strong>：D2（景观设施）偏高——做法参考多涉及具体设施的样式选择（廊架形式、铺装材料等）。</li>
-        <li><strong>B4（局部重绘）</strong>：D3（生态植被）偏高——局部重绘操作最常针对植被区域（圈选一片绿化做重绘调整）。</li>
-        <li><strong>频繁重复</strong>：D3（生态植被）偏高——植被的种类、密度、位置等细微变化导致用户反复尝试近似指令，是最常触发"微调循环"的操作对象。</li>
-    </ol>
+    <ol>''')
+
+# 动态生成D标签解读
+d_interp_items = ""
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = [(d_tag_order[j], heatmap_d[i+1, j] - baseline_d.get(d_tag_order[j], 0)) for j in range(len(d_tag_order))]
+    cat_diffs_all.sort(key=lambda x: abs(x[1]), reverse=True)
+    significant = [(t, d) for t, d in cat_diffs_all if abs(d) > 3]
+    if significant:
+        parts = ", ".join([f"{D_NAMES.get(t, t)}{'偏高' if d > 0 else '偏低'}（{d:+.1f}pp）" for t, d in significant[:2]])
+        d_interp_items += f"        <li><strong>{name}</strong>：{parts}。</li>\n"
+    else:
+        d_interp_items += f"        <li><strong>{name}</strong>：操作对象分布与全局基准接近，无显著偏差。</li>\n"
+
+charts.append(f'''{d_interp_items}    </ol>
 </div>''')
 
 # ============================================================
@@ -406,7 +439,7 @@ charts.append(f'''<div class="analysis-text">
     <h3>2.8.6 综合洞察</h3>
     <p><strong>四类行为特殊类别揭示了三种核心交互模式：</strong></p>
     <ol>
-        <li><strong>"改图"模式（附注a，含a-存疑）</strong>：用户已有一张 AI 生成的效果图，在其上做局部修改。标签特征为 B4 + A2_2/A3_5 偏高，操作对象以植被（D3）为主。这是 AI 辅助设计中最典型的迭代模式。其中"a-存疑"部分反映了改图与生成之间的模糊边界。</li>
+        <li><strong>"改图"模式（附注a，含存疑）</strong>：用户已有一张 AI 生成的效果图，在其上做局部修改。标签特征为 B4 + A2_2/A3_5 偏高，操作对象以植被（D3）为主。这是 AI 辅助设计中最典型的迭代模式。其中"存疑"部分反映了改图与生成之间的模糊边界。</li>
         <li><strong>"参考"模式（附注b）</strong>：用户上传设计案例作为做法/形式参考，让 AI 融合参考来生成。标签特征为 B2 偏高、D2 偏高。这类操作更接近"设计师找灵感 \u2192 AI 落地"的工作流。</li>
         <li><strong>"局部精修"模式（B4）</strong>：用户通过圈选局部区域进行精细重绘。与附注a高度关联但不完全重叠——B4 更强调"空间定位+重绘"的技术手段，而附注a强调"在已有效果图上改方案"的设计意图。</li>
         <li><strong>"微调循环"模式（频繁重复）</strong>：用户对同一意图反复发送近似指令，每次仅做微小调整。覆盖 {len(freq_sessions)/total_sessions_n*100:.0f}% 的 Session，平均轮次 {avg_rounds_freq:.0f} 轮，是普通 Session 的 {avg_rounds_freq/avg_rounds_non:.1f} 倍。<strong>这是 AI 生图工具体验优化的最大痛点</strong>——说明当前模型对细粒度指令的响应稳定性不足。</li>

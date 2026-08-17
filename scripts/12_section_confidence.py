@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -162,11 +162,16 @@ fig.update_xaxes(range=[80, 100])
 fig.update_yaxes(autorange="reversed")
 charts.append(fig.to_html(full_html=False, include_plotlyjs=False))
 
+# 动态找出一致率最高和最低的维度
+best_dim = max(spot_check, key=lambda x: x[1])
+worst_dim = min(spot_check, key=lambda x: x[1])
+min_val = min(v for _, v in spot_check)
+
 charts.append(f'''<div class="analysis-text">
     <ul>
-        <li>四维平均人机一致率 <strong>{avg_acc:.2f}%</strong>，各维度均在 91% 以上，标注质量可靠；</li>
-        <li><strong>C 方案类型</strong>一致率最高（94.00%），因为 Session 级标注语义明确、歧义最小；</li>
-        <li><strong>A 任务阶段</strong>一致率相对最低（91.33%），因任务阶段涉及多选且部分交互意图复合，边界判断存在主观差异；</li>
+        <li>四维平均人机一致率 <strong>{avg_acc:.2f}%</strong>，各维度均在 {min_val:.0f}% 以上，标注质量可靠；</li>
+        <li><strong>{best_dim[0]}</strong>一致率最高（{best_dim[1]:.2f}%），因为该维度标注语义明确、歧义最小；</li>
+        <li><strong>{worst_dim[0]}</strong>一致率相对最低（{worst_dim[1]:.2f}%），因该维度涉及多选且部分交互意图复合，边界判断存在主观差异；</li>
         <li>整体而言，AI 打标经人工复核订正后的最终标注质量在各维度上均保持高一致性。</li>
     </ul>
 </div>''')

@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -63,7 +63,7 @@ bottom_c_pct = c_counts_nonzero.min() / c_counts.sum() * 100
 charts.append(f'''<div class="analysis-text">
     <h3>2.4.1 设计领域分布（C标签，Session级）</h3>
     <p>C 标签为Session 级标签，标记整个 Session 所属的设计领域。按 Session 去重后统计分布。</p>
-    <p><strong>值得注意：</strong><strong>{C_NAMES.get(top_c_tag, top_c_tag)}</strong>覆盖 {top_c_pct:.1f}% 的 Session，而<strong>{C_NAMES.get(bottom_c_tag, bottom_c_tag)}</strong>仅有 {int(c_counts_nonzero.min())} 个 Session（{bottom_c_pct:.1f}%）。说明当前 AI 辅助设计的应用场景高度集中在中小尺度的景观方案环节——应该是样本用户群体本身以景观设计师为主才导致的。</p>
+    <p><strong>值得注意：</strong><strong>{C_NAMES.get(top_c_tag, top_c_tag)}</strong>覆盖 {top_c_pct:.1f}% 的 Session，而<strong>{C_NAMES.get(bottom_c_tag, bottom_c_tag)}</strong>仅有 {int(c_counts_nonzero.min())} 个 Session（{bottom_c_pct:.1f}%）。说明当前 AI 辅助设计的应用场景高度集中在{C_NAMES.get(top_c_tag, top_c_tag)}相关环节——可能与样本用户群体的专业背景有关。</p>
 </div>''')
 
 fig = go.Figure(go.Pie(
@@ -96,10 +96,21 @@ bottom_d_tag = d_counts_nonzero.idxmin()
 top_d_pct = d_counts_nonzero.max() / d_total * 100
 bottom_d_pct = d_counts_nonzero.min() / d_total * 100
 
+# 根据top/bottom D标签动态生成解读
+d_insights = {
+    "D1": "建筑空间涉及形体、比例和透视关系，AI 在规整几何形态上表现良好。",
+    "D2": "景观设施（座椅、铺装、构筑物等）形态规整、边界清晰，易于 AI 替换和生成。",
+    "D3": "生态植被种类丰富、形态自然，AI 可批量生成多样的植物配置。",
+    "D4": "水体与滨水空间涉及复杂的水面反射和流体效果，对 AI 的物理真实感要求较高。",
+    "D5": "人物配景主要用于表现尺度感和场景氛围，需求相对特化。",
+}
+top_d_insight = d_insights.get(top_d_tag, "该类操作对象在用户工作流中使用频率最高。")
+bottom_d_insight = d_insights.get(bottom_d_tag, "该类操作对象使用频率较低，可能受限于 AI 的生成能力或用户需求。")
+
 charts.append(f'''<div class="analysis-text">
     <h3>2.4.2 Prompt 级操作对象分布（D标签）</h3>
     <p>D 标签标记被操作的实体对象类型，仅在涉及可识别实体操作时标注。下图展示各类操作对象的频次。</p>
-    <p><strong>值得注意：</strong><strong>{D_NAMES.get(top_d_tag, top_d_tag)}</strong>出现 {int(top_d_pct/100*d_total):,} 次，占比最高（{top_d_pct:.1f}%）；<strong>{D_NAMES.get(bottom_d_tag, bottom_d_tag)}</strong>仅 {int(d_counts_nonzero.min()):,} 次，占比最低（{bottom_d_pct:.1f}%）。滨水空间涉及复杂的水面反射、流体动态效果，对生成模型的物理真实感要求更高，用户在此类对象上对 AI 介入的意愿或满意度可能较低；相比之下景观设施（座椅、铺装、构筑物等）形态规整、易于 AI 替换生成，因此使用频率显著更高。</p>
+    <p><strong>值得注意：</strong><strong>{D_NAMES.get(top_d_tag, top_d_tag)}</strong>出现 {int(top_d_pct/100*d_total):,} 次，占比最高（{top_d_pct:.1f}%）——{top_d_insight}；<strong>{D_NAMES.get(bottom_d_tag, bottom_d_tag)}</strong>仅 {int(d_counts_nonzero.min()):,} 次，占比最低（{bottom_d_pct:.1f}%）——{bottom_d_insight}</p>
 </div>''')
 
 fig = go.Figure(go.Bar(
@@ -310,17 +321,21 @@ charts.append(f'''<details class="outlier-panel">
 # ============================================================
 # 组装 section HTML
 # ============================================================
-c2_pct = c_counts.get("C2", 0) / c_counts.sum() * 100 if c_counts.sum() > 0 else 0
+# 动态确定最高C标签和D标签TOP3
+top_c_pct_summary = c_counts.max() / c_counts.sum() * 100 if c_counts.sum() > 0 else 0
+d_top3 = d_counts.nlargest(3)
+d_top3_names = "、".join([D_NAMES.get(t, t) for t in d_top3.index])
+d_top3_pct = d_top3.sum() / d_total * 100 if d_total > 0 else 0
 
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>景观设计（C2）是最主要的设计领域，占 {c2_pct:.0f}% 的Session。操作对象以景观设施（D2）、建筑空间（D1）和生态植被（D3）为主，三者合计占 D 标签总量的 {(d_counts.get('D2',0)+d_counts.get('D1',0)+d_counts.get('D3',0))/d_total*100:.0f}%。</p>
+        <p><strong>核心发现：</strong>{C_NAMES.get(top_c_tag, top_c_tag)}是最主要的设计领域，占 {top_c_pct_summary:.0f}% 的Session。操作对象以{d_top3_names}为主，三者合计占 D 标签总量的 {d_top3_pct:.0f}%。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">
-            <div class="metric-value">{c2_pct:.0f}%</div>
-            <div class="metric-label">景观设计占比</div>
+            <div class="metric-value">{top_c_pct_summary:.0f}%</div>
+            <div class="metric-label">{C_NAMES.get(top_c_tag, top_c_tag)}占比</div>
         </div>
         <div class="summary-metric">
             <div class="metric-value">{d_total:,}</div>

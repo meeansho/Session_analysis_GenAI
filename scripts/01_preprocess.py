@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 SESSION_DATA_PATH = DATA_DIR / "session_data.xlsx"
 RAW_DATA_PATH = DATA_DIR / "原始表2026-04.xlsx"
 OUTPUT_DIR = DATA_DIR / "processed_data"
@@ -106,9 +106,9 @@ df["weekday"] = df["timestamp_dt"].dt.dayofweek
 df["date"] = df["timestamp_dt"].dt.date
 df["is_weekend"] = df["weekday"] >= 5
 
-# Prompt 长度分箱（固定阈值语义分档）
-prompt_bins = [0, 20, 60, 150, 800]
-prompt_labels = ["极短 (≤20字)", "短 (21-60字)", "中 (61-150字)", "长 (151+字)"]
+# Prompt 长度分箱（固定阈值语义分档，5 档与 Session 分类对齐）
+prompt_bins = [-1, 20, 60, 150, 400, float("inf")]
+prompt_labels = ["极短 (≤20字)", "短 (21-60字)", "中 (61-150字)", "长 (151-400字)", "极长 (401+字)"]
 df["prompt_len_bin"] = pd.cut(df["prompt_len"], bins=prompt_bins, labels=prompt_labels, right=True)
 
 # ============================================================

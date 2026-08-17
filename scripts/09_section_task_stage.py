@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -107,10 +107,20 @@ bottom_a_tag = level2_counts.index[-1]
 top_a_pct = level2_counts.iloc[0] / len(formal_a) * 100
 bottom_a_pct = level2_counts.iloc[-1] / len(formal_a) * 100
 
+# 根据top标签所属的一级分类动态生成解读
+if top_a_tag.startswith("A3"):
+    a_top_insight = '用户使用 AI 工具的重心明显偏向"后期精修"而非"从0到1的方案生成"——初步方案的构思与转译更多由设计师自主完成，AI 主要在方案基本确定之后，介入画质、排版等最终呈现层面的优化。'
+elif top_a_tag.startswith("A2"):
+    a_top_insight = '用户使用 AI 工具的重心在"方案深化"环节——即在概念确立后，通过 AI 辅助进行方案的细化与调整。'
+elif top_a_tag.startswith("A1"):
+    a_top_insight = '用户使用 AI 工具的重心在"概念生成"环节——即利用 AI 进行早期创意探索和方案构思。'
+else:
+    a_top_insight = '用户使用 AI 工具的任务类型分布呈现明显的集中趋势。'
+
 charts.append(f'''<div class="analysis-text">
     <h3>2.2.2 Prompt 级 A 标签二级子类频次排序</h3>
     <p>按出现频次从高到低排列各二级子类标签，展示具体任务类型的分布特征。</p>
-    <p><strong>值得注意：</strong>十个二级标签中，<strong>{A_NAMES.get(top_a_tag, top_a_tag)}</strong>占比最高（{top_a_pct:.1f}%），<strong>{A_NAMES.get(bottom_a_tag, bottom_a_tag)}</strong>占比最低（仅 {bottom_a_pct:.1f}%）。二者相差超过 {(top_a_pct/bottom_a_pct):.0f} 倍，说明用户使用 AI 工具的重心明显偏向"后期精修"而非"从0到1的方案生成"——初步方案的构思与转译更多由设计师自主完成，AI 主要在方案基本确定之后，介入画质、排版等最终呈现层面的优化，尚未深度参与早期概念生成环节。</p>
+    <p><strong>值得注意：</strong>十个二级标签中，<strong>{A_NAMES.get(top_a_tag, top_a_tag)}</strong>占比最高（{top_a_pct:.1f}%），<strong>{A_NAMES.get(bottom_a_tag, bottom_a_tag)}</strong>占比最低（仅 {bottom_a_pct:.1f}%）。二者相差超过 {(top_a_pct/bottom_a_pct):.0f} 倍，{a_top_insight}</p>
 </div>''')
 
 #颜色按一级分类着色
@@ -339,18 +349,21 @@ if high_intense and low_intense:
 # ============================================================
 # 组装 section HTML
 # ============================================================
-a3_pct = level1_counts.get("A3. 视觉表现与后期", 0) / len(formal_a) * 100
+# 动态确定占比最高的一级分类
+top_l1_tag = level1_counts.idxmax() if len(level1_counts) > 0 else "N/A"
+top_l1_pct = level1_counts.max() / len(formal_a) * 100 if len(formal_a) > 0 else 0
 top_tag = level2_counts.index[0] if len(level2_counts) > 0 else "N/A"
+top2_tag = level2_counts.index[1] if len(level2_counts) > 1 else "N/A"
 
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>视觉表现与后期（A3）是最主要的任务阶段，占全部正式 A 标签的 {a3_pct:.0f}%，其中画质与排版处理（A3_2）和配景与要素修改（A3_5）最为常见。用户使用 AI 工具的核心场景集中在设计方案的视觉包装阶段。</p>
+        <p><strong>核心发现：</strong>{top_l1_tag}是最主要的任务阶段，占全部正式 A 标签的 {top_l1_pct:.0f}%，其中{A_NAMES.get(top_tag, top_tag)}和{A_NAMES.get(top2_tag, top2_tag)}最为常见。用户使用 AI 工具的核心场景与该阶段高度吻合。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">
-            <div class="metric-value">{a3_pct:.0f}%</div>
-            <div class="metric-label">A3占比</div>
+            <div class="metric-value">{top_l1_pct:.0f}%</div>
+            <div class="metric-label">{top_l1_tag}占比</div>
         </div>
         <div class="summary-metric">
             <div class="metric-value">{level2_counts.values[0]:,}</div>

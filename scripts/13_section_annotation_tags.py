@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第2.5 节：附注标签分析（附注a / a-存疑 / 附注b / B4局部重绘）—— 频次分布 + 共现分析 + 典型案例"""
+"""第2.5 节：附注标签分析（附注a / 附注b / B4局部重绘）—— 频次分布 + 共现分析 + 典型案例"""
 
 from pathlib import Path
 import html as html_mod
@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -47,28 +47,26 @@ def split_tags(raw):
 df["a_list"] = df["任务阶段A"].apply(split_tags)
 df["b_list"] = df["干预通道B"].apply(split_tags)
 
-# 附注标签定义：
-# - 附注a：在效果图上改方案（编码于 任务阶段A 列，取值 'a'）
-# - a-存疑：任务阶段存疑的标记（编码于 任务阶段A 列，取值 'a-存疑'）
+# 附注标签定义（3类）：
+# - 附注a：在效果图上改方案 / 任务阶段存疑（编码于 任务阶段A 列，取值 'a' 或 'a-存疑'，合并统计）
 # - 附注b：设计形式与做法参考（编码于 干预通道B 列，取值 'b'）
 # - B4：局部重绘（编码于 干预通道B 列，取值 'B4'）
 ANNOT_NAMES = {
-    "附注a": "附注a（在效果图上改方案）",
-    "a-存疑": "a-存疑（任务阶段存疑）",
+    "附注a": "附注a（在效果图上改方案，含存疑）",
     "附注b": "附注b（设计形式与做法参考）",
     "B4": "B4（局部重绘）",
 }
 
-a_mask = df["a_list"].apply(lambda l: "a" in l)
-a_doubt_mask = df["a_list"].apply(lambda l: "a-存疑" in l)
+# 附注a：匹配 "a" 或 "a-存疑"，二者合并为同一类别
+a_mask = df["a_list"].apply(lambda l: "a" in l or "a-存疑" in l)
 b_mask = df["b_list"].apply(lambda l: "b" in l)
 b4_mask = df["b_list"].apply(lambda l: "B4" in l)
 
-masks = {"附注a": a_mask, "a-存疑": a_doubt_mask, "附注b": b_mask, "B4": b4_mask}
+masks = {"附注a": a_mask, "附注b": b_mask, "B4": b4_mask}
 counts = {k: int(v.sum()) for k, v in masks.items()}
 total_records = len(df)
 
-any_annot = a_mask | a_doubt_mask | b_mask | b4_mask
+any_annot = a_mask | b_mask | b4_mask
 any_annot_count = int(any_annot.sum())
 any_annot_pct = any_annot_count / total_records * 100
 
@@ -82,10 +80,10 @@ top_key, bottom_key = sorted_keys[0], sorted_keys[-1]
 
 charts.append(f'''<div class="analysis-text">
     <h3>2.5.1 Prompt 级附注标签频次分布</h3>
-    <p>除 A/B/C/D 四大正式标签体系外，标注方案还设置了附注标签，用于捕捉正式分类之外但具有分析价值的特殊情况：<strong>附注a</strong>（在效果图上改方案）、<strong>a-存疑</strong>（任务阶段判断存疑）、<strong>附注b</strong>（设计形式与做法参考）与<strong>B4</strong>（局部重绘）。全部 {total_records:,} 条交互记录中，共有 <strong>{any_annot_count:,}</strong> 条（{any_annot_pct:.1f}%）至少携带一个附注标签。</p>
+    <p>除 A/B/C/D 四大正式标签体系外，标注方案还设置了附注标签，用于捕捉正式分类之外但具有分析价值的特殊情况：<strong>附注a</strong>（在效果图上改方案，含"a-存疑"即任务阶段边界模糊的记录）、<strong>附注b</strong>（设计形式与做法参考）与<strong>B4</strong>（局部重绘）。全部 {total_records:,} 条交互记录中，共有 <strong>{any_annot_count:,}</strong> 条（{any_annot_pct:.1f}%）至少携带一个附注标签。</p>
 </div>''')
 
-colors_annot = ["#4F46E5", "#6366F1", "#818CF8", "#A5B4FC"]
+colors_annot = ["#4F46E5", "#6366F1", "#818CF8"]
 labels_sorted = [ANNOT_NAMES[k] for k in sorted_keys]
 values_sorted = [counts[k] for k in sorted_keys]
 fig = go.Figure(go.Bar(
@@ -97,7 +95,7 @@ fig = go.Figure(go.Bar(
 ))
 layout(fig, "附注标签频次分布（占全部交互记录比例）", xl="附注标签", yl="出现次数", h=420)
 charts.append(fig.to_html(full_html=False, include_plotlyjs=False))
-charts.append(chart_note("附注标签为在正式 A/B 标签基础上叠加的补充标记，占比以全部交互记录数为基数计算；各附注标签互不排斥，可与正式标签、彼此同时出现。"))
+charts.append(chart_note("附注标签为在正式 A/B 标签基础上叠加的补充标记，占比以全部交互记录数为基数计算；附注a 合并了原始编码中的 'a' 和 'a-存疑' 两个取值；各附注标签互不排斥，可同时出现。"))
 
 # ============================================================
 # 2.5.2 附注标签共现分析
@@ -152,7 +150,6 @@ charts.append(render_co_table(b4_co_counts, b4_n, "B4（局部重绘）最常与
 cross_pairs = [
     ("附注a", "B4", (a_mask & b4_mask).sum()),
     ("附注a", "附注b", (a_mask & b_mask).sum()),
-    ("附注a", "a-存疑", (a_mask & a_doubt_mask).sum()),
     ("B4", "附注b", (b4_mask & b_mask).sum()),
 ]
 cross_rows = "".join(
@@ -212,7 +209,7 @@ charts.append(f'''<div class="analysis-text">
 annot_keys_sorted = sorted(session_annot, key=lambda k: session_annot[k], reverse=True)
 annot_labels = [ANNOT_NAMES[k] for k in annot_keys_sorted]
 annot_vals = [session_annot[k] for k in annot_keys_sorted]
-annot_colors = ["#4F46E5", "#6366F1", "#818CF8", "#A5B4FC"]
+annot_colors = ["#4F46E5", "#6366F1", "#818CF8"]
 
 fig = go.Figure(go.Bar(
     x=annot_labels,
@@ -304,7 +301,7 @@ for key, mask in masks.items():
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>附注标签共覆盖全部交互记录的{any_annot_pct:.1f}%。<strong>{ANNOT_NAMES[top_key]}</strong>是最常见的附注标记（{counts[top_key]:,} 次），与 B4 局部重绘高度关联，共同反映"在生成图上直接圈选修改"的迭代式交互习惯。</p>
+        <p><strong>核心发现：</strong>附注标签（3 类）共覆盖全部交互记录的{any_annot_pct:.1f}%。<strong>{ANNOT_NAMES[top_key]}</strong>是最常见的附注标记（{counts[top_key]:,} 次），与 B4 局部重绘高度关联，共同反映"在生成图上直接圈选修改"的迭代式交互习惯。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">

@@ -11,7 +11,7 @@ import numpy as np
 import plotly.graph_objects as go
 from scipy import stats
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 PROCESSED_DIR = DATA_DIR / "processed_data"
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
@@ -92,22 +92,29 @@ charts.append(fb_p.to_html(full_html=False, include_plotlyjs=False))
 charts.append(chart_note(f"箱线图展示字数分布的中位数（{med_p:.0f}）、四分位距（Q1={q1_p:.0f}，Q3={q3_p:.0f}）及离群点：箱体集中在低字数区、右侧长尾离群点直观印证右偏特征。虚线为均值（{mean_p:.1f}）。已排除字数为 0 的缺失记录。"))
 
 # --- 4-2: Prompt 长度分类（表格）---
-bin_order = ["极短 (≤20字)", "短 (21-60字)", "中 (61-150字)", "长 (151+字)"]
-bin_ranges = ["≤20 字", "21-60 字", "61-150 字", "151+ 字"]
+bin_order = ["极短 (≤20字)", "短 (21-60字)", "中 (61-150字)", "长 (151-400字)", "极长 (401+字)"]
+bin_ranges = ["≤20 字", "21-60 字", "61-150 字", "151-400 字", "401+ 字"]
+bin_display = ["极短", "短", "中等", "长", "极长"]
 table_rows = ""
+total_pct = 0
 for i, k in enumerate(bin_order):
     cnt = bin_counts.get(k, 0)
     pct = cnt / len(df) * 100
-    table_rows += f"<tr><td>{['极短','短','中等','长'][i]}</td><td>{bin_ranges[i]}</td><td>{cnt}</td><td>{pct:.1f}%</td></tr>\n"
+    total_pct += pct
+    table_rows += f"<tr><td>{bin_display[i]}</td><td>{bin_ranges[i]}</td><td>{cnt}</td><td>{pct:.1f}%</td></tr>\n"
+table_rows += f'<tr style="font-weight:bold;border-top:2px solid #333;"><td>合计</td><td>—</td><td>{len(df)}</td><td>{total_pct:.1f}%</td></tr>\n'
+
+long_pct = bin_counts.get('长 (151-400字)', 0) / len(df) * 100
+vlong_pct = bin_counts.get('极长 (401+字)', 0) / len(df) * 100
 
 charts.append(f'''<div class="analysis-text">
     <h3>1.4.2 Prompt 长度分类</h3>
-    <p>Prompt 字数分布呈显著右偏，采用<strong>对数等距分箱法</strong>将 Prompt 按字数划分为四个类别。分箱阈值基于几何级数（约 3 倍倍增）：以 20 字为初段上限，依次取 ~20×3≈60、~60×2.5≈150 作为后续阈值，各区间在对数刻度上宽度大致相等。该方法参考了文本长度分布分析的通行实践——自然语言交互中的字数分布通常近似对数正态，线性分箱会使低值区间过度细分而高值区间过于粗糙。阈值具体取整为 20、60、150 字，兼顾数学合理性与实际语义边界（20 字约对应一句简短指令，150 字约对应一段详细描述）。</p>
+    <p>Prompt 字数分布呈显著右偏，采用<strong>对数等距分箱法</strong>将 Prompt 按字数划分为五个类别（与 Session 轮次分类保持一致的 5 档体系）。分箱阈值基于几何级数：以 20 字为初段上限，依次取 ~20×3≈60、~60×2.5≈150、~150×2.7≈400 作为后续阈值，各区间在对数刻度上宽度大致相等。该方法参考了文本长度分布分析的通行实践——自然语言交互中的字数分布通常近似对数正态，线性分箱会使低值区间过度细分而高值区间过于粗糙。阈值具体取整为 20、60、150、400 字，兼顾数学合理性与实际语义边界（20 字约对应一句简短指令，150 字约对应一段详细描述，400 字以上通常为粘贴大段文本或复杂需求）。其中"极短"与"极长"两端将用于后续 2.7 节特殊案例分析。</p>
     <table class="overview-table">
         <thead><tr><th>分类</th><th>字数范围</th><th>交互数</th><th>占比</th></tr></thead>
         <tbody>{table_rows}</tbody>
     </table>
-    <p>短 Prompt（21-60 字）和中等 Prompt（61-150 字）是最常见的类型，合计占比 {short_pct + mid_pct:.1f}%。极短 Prompt（≤20 字）占比相对较低。</p>
+    <p>短 Prompt（21-60 字）和中等 Prompt（61-150 字）是最常见的类型，合计占比 {short_pct + mid_pct:.1f}%。极短 Prompt（≤20 字）占比相对较低，极长 Prompt（401+ 字）占比 {vlong_pct:.1f}%，代表少数复杂或粘贴式输入。</p>
 </div>''')
 
 # --- 4.3 异常案例分析 ---

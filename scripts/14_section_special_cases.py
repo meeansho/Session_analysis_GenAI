@@ -9,7 +9,7 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -94,8 +94,8 @@ short_sessions = sess_agg[sess_agg["round_count"] <= 2]["session_id"]
 long_sessions = sess_agg[sess_agg["round_count"] >= 30]["session_id"]
 # 3. 极短Prompt (<=20字)
 short_prompts_mask = df["prompt_len"] <= 20
-# 4. 超长Prompt (151+字)
-long_prompts_mask = df["prompt_len"] >= 151
+# 4. 极长Prompt (401+字) —— 与1.4.2的5类分箱"极长"类对齐
+long_prompts_mask = df["prompt_len"] >= 401
 # 5. 纯文本交互 (0图片)
 no_img_mask = df["image_count"] == 0
 # 6. 多图交互 (3+图片)
@@ -105,7 +105,7 @@ categories = {
     "极短Session (1-2轮)": df[df["session_id"].isin(short_sessions)],
     "超长Session (30+轮)": df[df["session_id"].isin(long_sessions)],
     "极短Prompt (≤20字)": df[short_prompts_mask],
-    "超长Prompt (151+字)": df[long_prompts_mask],
+    "极长Prompt (401+字)": df[long_prompts_mask],
     "纯文本交互 (0图)": df[no_img_mask],
     "多图交互 (3+图)": df[multi_img_mask],
 }
@@ -213,15 +213,29 @@ insight_items = ""
 for name, tag, diff, direction in a_insights:
     insight_items += f"<li><strong>{name}</strong>：{tag} {direction}（{diff:+.1f}pp）</li>\n"
 
-# 逐类别解读（基于实际数据对比基准，6行）
-a_interpret = """<ol>
-    <li><strong>极短 Session (1-2轮)</strong>：与基准偏差整体较小（最大仅 4pp），但 A1_1（概念意象探索）从基准 0.9% 升至 4.2%（+3.3pp），相对倍数大——说明极短 Session 中有一部分是"快速概念试探"，发一条看看效果就结束。</li>
-    <li><strong>超长 Session (30+轮)</strong>：各标签与基准偏差均 &lt; 2pp，分布高度接近全局——说明超长 Session 并不是因为"某类任务特别难"导致的，而是各种任务都可能进入反复迭代的长对话。</li>
-    <li><strong>极短 Prompt (≤20字)</strong>：A3_5（配景要素修改 +4.3pp）和 A2_2（局部对象增删 +3.2pp）偏高——短指令常为"把树去掉""换成草坪"等明确的局部修改意图。</li>
-    <li><strong>超长 Prompt (151+字)</strong>：A3_2（画质排版 -4.2pp）偏低，A3_4（图纸渲染转换 +3.5pp）偏高——长描述多用于完整场景转译需求（多约束、多对象一次性描述），而非简单的画质微调。</li>
-    <li><strong>纯文本交互 (0图)</strong>：与基准偏差极大——A1_1 从 0.9% 飙升至 65.6%（+64.8pp），说明无图交互几乎全部是概念意象探索（从零生成），不上传图意味着没有现有方案可改，只能做全新概念生成。</li>
-    <li><strong>多图交互 (3+图)</strong>：A3_2（画质排版 -5.2pp）偏低，A2_1（材质铺装替换 +3.0pp）偏高——上传多图时倾向于做材质替换和风格融合，而非画质层面的后期处理。</li>
-</ol>"""
+# 逐类别解读（基于实际数据动态生成）
+a_interpret_items = []
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = []
+    for j, tag in enumerate(a_tag_order):
+        diff = heatmap_a[i + 1, j] - baseline_a.get(tag, 0)
+        cat_diffs_all.append((tag, diff))
+    cat_diffs_all.sort(key=lambda x: x[1], reverse=True)
+    max_pos = cat_diffs_all[0] if cat_diffs_all[0][1] > 3 else None
+    max_neg = cat_diffs_all[-1] if cat_diffs_all[-1][1] < -3 else None
+    max_abs_diff = max(abs(cat_diffs_all[0][1]), abs(cat_diffs_all[-1][1]))
+    
+    if max_abs_diff < 3:
+        a_interpret_items.append(f"<li><strong>{name}</strong>：各 A 标签偏差均较小，任务阶段分布与全局基准接近。</li>")
+    else:
+        parts = []
+        if max_pos:
+            parts.append(f"{A_NAMES.get(max_pos[0], max_pos[0])}偏高（{max_pos[1]:+.1f}pp）")
+        if max_neg:
+            parts.append(f"{A_NAMES.get(max_neg[0], max_neg[0])}偏低（{max_neg[1]:+.1f}pp）")
+        a_interpret_items.append(f"<li><strong>{name}</strong>：{'，'.join(parts)}。</li>")
+
+a_interpret = "<ol>\n" + "\n".join(f"    {item}" for item in a_interpret_items) + "\n</ol>"
 
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 5pp，每类取最大偏差项）：</strong></p>
@@ -303,15 +317,29 @@ b_insight_items = ""
 for name, tag, diff, direction in b_insights:
     b_insight_items += f"<li><strong>{name}</strong>：{tag} {direction}（{diff:+.1f}pp）</li>\n"
 
-# 逐类别解读（基于实际数据，6行）
-b_interpret = """<ol>
-    <li><strong>极短 Session (1-2轮)</strong>：偏差较小（最大 4.9pp），B1_4（材质色彩引导 -4.9pp）偏低，B1_1（无图语义 +3.0pp）偏高——短 Session 中有少量纯探索性的无图生成尝试。</li>
-    <li><strong>超长 Session (30+轮)</strong>：各标签与基准偏差均 &lt; 2pp，干预方式分布与全局几乎无差异——长 Session 的形成并非因为某种干预方式特别"难用"，而是各种方式下都可能进入多轮迭代。</li>
-    <li><strong>极短 Prompt (≤20字)</strong>：B1_2（局部增删 +12.7pp）和 B4（局部重绘 +6.6pp）显著偏高——"圈一块+简短指令"或"把XX去掉"是最精简的交互模式，指令短但意图极其明确。B1_6（图幅比例 -5.7pp）偏低，短指令不会涉及画面比例等全局设定。</li>
-    <li><strong>超长 Prompt (151+字)</strong>：B1_2（局部增删 -5.1pp）偏低，B1_4（材质色彩 +4.7pp）偏高——长文本更适合描述完整的材质/色彩方案（如"外墙用暖灰色石材，地面为深色花岗岩铺装"），而非简单的局部增删。</li>
-    <li><strong>纯文本交互 (0图)</strong>：B1_1（无图语义引导）从 0.9% 飙升至 100%——这是定义使然，不上传图片时只能使用纯语义通道，其他所有依赖图片输入的通道（B2/B3/B4等）均为 0%。</li>
-    <li><strong>多图交互 (3+图)</strong>：B2_2（画风参考 +7.6pp）和 B2_3（元素融合 +6.8pp）显著偏高，B1_2（局部增删 -8.7pp）偏低——上传多图的核心目的是提供风格参考和素材融合，而非做局部对象增删。</li>
-</ol>"""
+# 逐类别解读（基于实际数据动态生成）
+b_interpret_items = []
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = []
+    for j, tag in enumerate(b_tag_order):
+        diff = heatmap_b[i + 1, j] - baseline_b.get(tag, 0)
+        cat_diffs_all.append((tag, diff))
+    cat_diffs_all.sort(key=lambda x: x[1], reverse=True)
+    max_pos = cat_diffs_all[0] if cat_diffs_all[0][1] > 3 else None
+    max_neg = cat_diffs_all[-1] if cat_diffs_all[-1][1] < -3 else None
+    max_abs_diff = max(abs(cat_diffs_all[0][1]), abs(cat_diffs_all[-1][1]))
+    
+    if max_abs_diff < 3:
+        b_interpret_items.append(f"<li><strong>{name}</strong>：各 B 标签偏差均较小，干预方式分布与全局基准接近。</li>")
+    else:
+        parts = []
+        if max_pos:
+            parts.append(f"{B_NAMES.get(max_pos[0], max_pos[0])}偏高（{max_pos[1]:+.1f}pp）")
+        if max_neg:
+            parts.append(f"{B_NAMES.get(max_neg[0], max_neg[0])}偏低（{max_neg[1]:+.1f}pp）")
+        b_interpret_items.append(f"<li><strong>{name}</strong>：{'，'.join(parts)}。</li>")
+
+b_interpret = "<ol>\n" + "\n".join(f"    {item}" for item in b_interpret_items) + "\n</ol>"
 
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 5pp，每类取最大偏差项）：</strong></p>
@@ -325,15 +353,19 @@ charts.append(f'''<div class="analysis-text">
 # ============================================================
 charts.append('''<div class="analysis-text">
     <h3>2.7.4 设计领域（C标签）×特殊类别分布</h3>
-    <p>各特殊类别中 C1/C2/C3 的比例是否与全局不同？全局基准为 C2 景观设计约 64%、C1 建筑设计约 35%、C3 规划设计约 1%。</p>
+    <p>各特殊类别中 C1/C2/C3 的比例是否与全局不同？C 标签为 Session 级标签，统计时按 Session 去重（每个 Session 只计一次）。</p>
 </div>''')
 
 C_NAMES = {"C1": "C1 建筑设计", "C2": "C2 景观设计", "C3": "C3 规划设计"}
-baseline_c = df["方案类型C"].value_counts(normalize=True) * 100
+# C标签是Session级标签，必须按Session去重后统计
+sess_c = df.groupby("session_id")["方案类型C"].first()
+baseline_c = sess_c.value_counts(normalize=True) * 100
 
 c_data = []
 for name, subset in categories.items():
-    c_pct = subset["方案类型C"].value_counts(normalize=True) * 100
+    # 对每个特殊类别，按session去重后统计C标签
+    sub_sess_c = subset.groupby("session_id")["方案类型C"].first()
+    c_pct = sub_sess_c.value_counts(normalize=True) * 100
     c_data.append([c_pct.get("C1", 0), c_pct.get("C2", 0), c_pct.get("C3", 0)])
 
 c_data_arr = np.array(c_data)
@@ -392,6 +424,7 @@ D_NAMES_FULL = {
 }
 
 all_d_tags = df["操作对象D"].apply(split_tags).explode()
+all_d_tags = all_d_tags.dropna()
 all_d_formal = all_d_tags[all_d_tags.str.match(r"^D\d")]
 baseline_d = all_d_formal.value_counts(normalize=True) * 100
 
@@ -408,7 +441,7 @@ for j, tag in enumerate(d_tag_order):
     heatmap_d[0, j] = baseline_d.get(tag, 0)
 
 for i, (name, subset) in enumerate(categories.items()):
-    sub_tags = subset["操作对象D"].apply(split_tags).explode()
+    sub_tags = subset["操作对象D"].apply(split_tags).explode().dropna()
     sub_formal = sub_tags[sub_tags.str.match(r"^D\d")]
     if len(sub_formal) > 0:
         sub_pct = sub_formal.value_counts(normalize=True) * 100
@@ -453,14 +486,30 @@ d_insight_items = ""
 for name, tag, diff, direction in d_insights:
     d_insight_items += f"<li><strong>{name}</strong>：{tag} {direction}（{diff:+.1f}pp）</li>\n"
 
-d_interpret = """<ol>
-    <li><strong>极短 Session (1-2轮)</strong>：各 D 标签偏差均 &lt; 5pp，整体分布与基准接近——一次性任务并不偏好某类特定操作对象。</li>
-    <li><strong>超长 Session (30+轮)</strong>：偏差极小（最大 3.3pp），操作对象分布高度接近全局——长 Session 的形成不取决于操作何种对象。</li>
-    <li><strong>极短 Prompt (≤20字)</strong>：D1（建筑空间 +12.0pp）显著偏高，D5（人物配景 -6.1pp）偏低——短指令中对建筑主体的简单操作（如"把建筑颜色改成白色"）占比突出，而人物/配景类操作通常需要更多描述。</li>
-    <li><strong>超长 Prompt (151+字)</strong>：D4（水体与滨水 +4.7pp）偏高，D1（建筑空间 -4.0pp）偏低——水体场景涉及复杂的环境描述（反射、植被、岸线关系），天然需要更长的文字来交代空间关系。</li>
-    <li><strong>纯文本交互 (0图)</strong>：D5（人物配景 +10.1pp）显著偏高，D4（水体 -7.6pp）为 0%——纯文字生成常涉及人物/配景描述（如"加几个行人"），但不涉及水体这类需要精确空间参考才能操作的对象。</li>
-    <li><strong>多图交互 (3+图)</strong>：D2（景观设施 -9.4pp）偏低，D5（人物配景 +5.6pp）偏高——上传多图时更多关注人物/配景的参考融合，而景观设施操作更多靠单张底图+语义指令完成。</li>
-</ol>"""
+# 动态生成每种类别的D标签解读
+d_interpret_items = []
+for i, (name, subset) in enumerate(categories.items()):
+    cat_diffs_all = []
+    for j, tag in enumerate(d_tag_order):
+        diff = heatmap_d[i + 1, j] - baseline_d.get(tag, 0)
+        cat_diffs_all.append((tag, diff))
+    # 找最大正偏差和最大负偏差
+    cat_diffs_all.sort(key=lambda x: x[1], reverse=True)
+    max_pos = cat_diffs_all[0] if cat_diffs_all[0][1] > 3 else None
+    max_neg = cat_diffs_all[-1] if cat_diffs_all[-1][1] < -3 else None
+    max_abs_diff = max(abs(cat_diffs_all[0][1]), abs(cat_diffs_all[-1][1]))
+    
+    if max_abs_diff < 5:
+        d_interpret_items.append(f"<li><strong>{name}</strong>：各 D 标签偏差均 &lt; 5pp，操作对象分布与全局基准接近——该行为模式并不偏好某类特定操作对象。</li>")
+    else:
+        parts = []
+        if max_pos:
+            parts.append(f"{D_NAMES_FULL.get(max_pos[0], max_pos[0])}偏高（{max_pos[1]:+.1f}pp）")
+        if max_neg:
+            parts.append(f"{D_NAMES_FULL.get(max_neg[0], max_neg[0])}偏低（{max_neg[1]:+.1f}pp）")
+        d_interpret_items.append(f"<li><strong>{name}</strong>：{'，'.join(parts)}。</li>")
+
+d_interpret = "<ol>\n" + "\n".join(f"    {item}" for item in d_interpret_items) + "\n</ol>"
 
 charts.append(f'''<div class="analysis-text">
     <p><strong>（1）显著偏差（与全局基准差异 &gt; 5pp，每类取最大偏差项）：</strong></p>
@@ -492,17 +541,36 @@ charts.append(f'''<table class="overview-table">
     <tbody>{conf_rows}</tbody>
 </table>''')
 
-# 综合结论
-charts.append('''<div class="analysis-text">
+# 综合结论（动态生成每个类别的核心特征）
+conclusion_items = ""
+for i, (name, subset) in enumerate(categories.items()):
+    # A标签最大正偏差
+    a_diffs = [(a_tag_order[j], heatmap_a[i+1, j] - baseline_a.get(a_tag_order[j], 0)) for j in range(len(a_tag_order))]
+    a_diffs.sort(key=lambda x: abs(x[1]), reverse=True)
+    a_top = a_diffs[0] if abs(a_diffs[0][1]) > 3 else None
+    
+    # B标签最大正偏差
+    b_diffs = [(b_tag_order[j], heatmap_b[i+1, j] - baseline_b.get(b_tag_order[j], 0)) for j in range(len(b_tag_order))]
+    b_diffs.sort(key=lambda x: abs(x[1]), reverse=True)
+    b_top = b_diffs[0] if abs(b_diffs[0][1]) > 3 else None
+    
+    parts = []
+    if a_top:
+        a_dir = "偏高" if a_top[1] > 0 else "偏低"
+        parts.append(f"{A_NAMES.get(a_top[0], a_top[0])}{a_dir}（{a_top[1]:+.1f}pp）")
+    if b_top:
+        b_dir = "偏高" if b_top[1] > 0 else "偏低"
+        parts.append(f"{B_NAMES.get(b_top[0], b_top[0])}{b_dir}（{b_top[1]:+.1f}pp）")
+    
+    if parts:
+        conclusion_items += f'        <li><strong>{name}</strong>：{"，".join(parts)}。</li>\n'
+    else:
+        conclusion_items += f'        <li><strong>{name}</strong>：各维度分布均与全局基准接近，无显著偏差特征。</li>\n'
+
+charts.append(f'''<div class="analysis-text">
     <p><strong>综合结论：</strong></p>
     <ul>
-        <li><strong>极短 Session</strong>（1-2轮）：多为一次性任务，倾向于"图纸渲染转换"（A3_4）和"风格氛围引导"等直接出图操作——用户发一条指令即可完成，无需多轮迭代。</li>
-        <li><strong>超长 Session</strong>（30+轮）：以"局部对象增删"（B1_2）和"配景要素修改"（A3_5）为主的反复迭代微调场景，反映 AI 精细控制能力不足导致的多轮反复。</li>
-        <li><strong>极短 Prompt</strong>（≤20字）：指令简短、意图明确，常为简单的局部修改（如"把树去掉"），B4 局部重绘占比偏高。</li>
-        <li><strong>超长 Prompt</strong>（151+字）：用户在一条指令中塞入大量需求（多对象、多约束），常涉及完整场景描述，A3_4 图纸渲染转换和 B3 空间结构约束占比偏高。</li>
-        <li><strong>纯文本交互</strong>（0图）：不上传参考图、纯靠文字指令驱动，B1_1"无图语义引导"占比显著高于全局；多为概念生成（A1）阶段的探索性操作。</li>
-        <li><strong>多图交互</strong>（3+图）：上传多张参考图进行风格融合或结构约束，B2/B3 系列标签占比显著偏高——多图的目的主要是为 AI 提供风格参考和结构底图。</li>
-    </ul>
+{conclusion_items}    </ul>
 </div>''')
 
 # ============================================================

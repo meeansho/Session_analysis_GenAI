@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 
-DATA_DIR = Path(__file__).parent
+DATA_DIR = Path(__file__).parent.parent
 OUTPUT_DIR = DATA_DIR / "sections"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -111,16 +111,32 @@ charts.append(fig.to_html(full_html=False, include_plotlyjs=False))
 
 # 转移矩阵解读
 diag_avg = np.diag(trans_matrix_l1.values).mean()
-a3_self = trans_matrix_l1.loc["A3", "A3"] if "A3" in trans_matrix_l1.index else 0
+# 动态找出自转移率最高的阶段
+diag_series = pd.Series(np.diag(trans_matrix_l1.values), index=trans_matrix_l1.index)
+max_self_state = diag_series.idxmax()
+max_self_value = diag_series.max()
+state_labels = {"A1": "概念生成", "A2": "方案深化", "A3": "视觉后期"}
+max_self_label = state_labels.get(max_self_state, max_self_state)
+
 a1_to_a3 = trans_matrix_l1.loc["A1", "A3"] if "A1" in trans_matrix_l1.index else 0
 a3_to_a1 = trans_matrix_l1.loc["A3", "A1"] if "A3" in trans_matrix_l1.index else 0
+a3_to_a2 = trans_matrix_l1.loc["A3", "A2"] if "A3" in trans_matrix_l1.index else 0
+
+# 根据最高自转移阶段动态生成解读
+if max_self_state == "A2":
+    max_self_note = '说明用户在方案深化阶段反复迭代时间最长——对设计方案的不断调整优化是最典型的"连续操作"模式。'
+elif max_self_state == "A3":
+    max_self_note = '说明用户进入后期阶段后会长时间停留——画质/配景的反复微调是最典型的"连续操作"模式。'
+else:
+    max_self_note = '说明用户在该阶段倾向于连续操作，是最稳定的工作状态。'
 
 charts.append(f'''<div class="analysis-text">
     <p><strong>关键发现：</strong></p>
     <ul>
         <li>对角线均值 <strong>{diag_avg:.1f}%</strong>——用户有强烈的"惯性"，倾向于在同一阶段内连续操作，而非频繁跳转。</li>
-        <li>A3（视觉后期）自转移率最高（<strong>{a3_self:.1f}%</strong>），说明用户进入后期阶段后会长时间停留——画质/配景的反复微调是最典型的"连续操作"模式。</li>
+        <li>{max_self_state}（{max_self_label}）自转移率最高（<strong>{max_self_value:.1f}%</strong>），{max_self_note}</li>
         <li>A1→A3 转移率 <strong>{a1_to_a3:.1f}%</strong>，A3→A1 仅 <strong>{a3_to_a1:.1f}%</strong>——存在从概念直接跳到后期的"快进"路径，但很少从后期退回概念阶段，说明工作流整体呈<strong>单向推进</strong>趋势。</li>
+        <li>A3→A2 转移率 <strong>{a3_to_a2:.1f}%</strong>——后期阶段到方案深化的"回退"是最显著的非对角线现象，反映用户在视觉后期处理中常发现问题并回到深化阶段重新调整方案，形成<strong>A2↔A3 迭代循环</strong>。</li>
     </ul>
 </div>''')
 
@@ -225,7 +241,7 @@ charts.append(f'''<div class="analysis-text">
 summary_html = f"""
 <div class="section-summary">
     <div class="summary-insight">
-        <p><strong>核心发现：</strong>用户在Session内呈现强烈的"阶段惯性"（对角线均值{diag_avg:.0f}%），工作流整体单向推进（A1→A2→A3），极少回退。A3（视觉后期）自转移率最高（{a3_self:.0f}%），是用户停留最久的阶段。</p>
+        <p><strong>核心发现：</strong>用户在Session内呈现强烈的"阶段惯性"（对角线均值{diag_avg:.0f}%），工作流整体以正向推进为主（A1→A2→A3），极少回退至概念阶段（A→A1 < 0.4%），但A3→A2回退率达{a3_to_a2:.0f}%，反映后期与深化阶段间存在频繁迭代。{max_self_state}（{max_self_label}）自转移率最高（{max_self_value:.0f}%），是用户停留最久的阶段。</p>
     </div>
     <div class="summary-metrics">
         <div class="summary-metric">
@@ -233,8 +249,8 @@ summary_html = f"""
             <div class="metric-label">阶段惯性(对角线均值)</div>
         </div>
         <div class="summary-metric">
-            <div class="metric-value">{a3_self:.0f}%</div>
-            <div class="metric-label">A3自转移率</div>
+            <div class="metric-value">{max_self_value:.0f}%</div>
+            <div class="metric-label">{max_self_state}自转移率(最高)</div>
         </div>
         <div class="summary-metric">
             <div class="metric-value">{len(transitions_l1):,}</div>
